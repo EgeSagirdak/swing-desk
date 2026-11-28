@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-11-28 15:52",
+ "uretim_utc": "2026-11-28 15:55",
  "sembol_sayisi": 664,
  "usdtry": 50.7738,
  "hava": {
@@ -10,7 +10,10 @@
    "kapanis": 10977.0,
    "sma50": 11804.9,
    "sma200": 13413.95,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11804.90 → 13413.95) ve kapanış > 13413.95"
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11804.90 → 13413.95) ve kapanış > 13413.95",
+   "dikkatli_icin": "kapanış > 11804.90",
+   "dikkatli_seviye": 11804.9,
+   "uygun_seviye": 13413.95
   },
   "ABD": {
    "sembol": "SPY",
@@ -19,7 +22,10 @@
    "kapanis": 728.32,
    "sma50": 757.2,
    "sma200": 730.98,
-   "uygun_icin": "kapanış > 757.20"
+   "uygun_icin": "kapanış > 757.20",
+   "dikkatli_icin": "kapanış > 730.98",
+   "dikkatli_seviye": 730.98,
+   "uygun_seviye": 757.2
   },
   "KRIPTO": {
    "sembol": "BTC-USD",
@@ -28,7 +34,10 @@
    "kapanis": 59866.37,
    "sma50": 74242.35,
    "sma200": 71810.93,
-   "uygun_icin": "kapanış > 74242.35"
+   "uygun_icin": "kapanış > 74242.35",
+   "dikkatli_icin": "kapanış > 71810.93",
+   "dikkatli_seviye": 71810.93,
+   "uygun_seviye": 74242.35
   },
   "ALTIN": {
    "sembol": "GC=F",
@@ -37,10 +46,24 @@
    "kapanis": 3639.6,
    "sma50": 4049.2,
    "sma200": 4415.68,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (4049.20 → 4415.68) ve kapanış > 4415.68"
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (4049.20 → 4415.68) ve kapanış > 4415.68",
+   "dikkatli_icin": "kapanış > 4049.20",
+   "dikkatli_seviye": 4049.2,
+   "uygun_seviye": 4415.68
   }
  },
  "sinyaller": [],
- "tetik_listesi": [],
+ "tetik_listesi": [
+  {
+   "sym": "ENERY.IS",
+   "piyasa": "BIST",
+   "tetik": 14.999,
+   "stop": 14.0193,
+   "hedef1": 16.9584,
+   "mesafe_atr": 1.2,
+   "aktif": false,
+   "gerekli_hava": 1
+  }
+ ],
  "tepki_radari": []
 }
