@@ -36,7 +36,12 @@ def main():
     u = lambda c: "TL" if c == "TL" else "$"
     L = [f"Sermaye ≈ {tr(eq_usd * o.usdtry, 0)} TL ({tr(eq_usd, 0)} $) · açık pozisyon: {', '.join(opened) or 'yok'} · boş slot: {slots}"]
     hv = S.get("hava", {})
-    L.append("Hava: " + " · ".join(f"{m} {v['hava']}" for m, v in hv.items() if m in mk or m == "ABD"))
+    def lvl(m, v):
+        if "Uygun" in v["hava"]: return ""
+        sym = v.get("sembol", m).replace(".IS", "").replace("=F", "")
+        if "Zayıf" in v["hava"] and v.get("dikkatli_seviye"): return f" (Dikkatli için {sym} > {tr(v['dikkatli_seviye'])})"
+        return f" (Uygun için {sym} > {tr(v['uygun_seviye'])})" if v.get("uygun_seviye") else ""
+    L.append("Hava: " + " · ".join(f"{m} {v['hava']}{lvl(m, v)}" for m, v in hv.items() if m in mk))
     if not cards: L.append("\n**Bugün kural geçen işlem yok.**")
     for i, c in enumerate(cards, 1):
         U = u(c["ccy"])
@@ -55,9 +60,16 @@ def main():
         if c["nakit_eksik"] > 0:
             L.append(f"⚠️ {c['ccy']} nakit yetmiyor: {tr(c['nakit_eksik'], 0)} {U} eksik" + (f" (≈ {tr(c['nakit_eksik'] * o.usdtry, 0)} TL çevir)" if c["ccy"] == "USD" else ""))
         L.append(f"Geçmiş: {c['kanit']}")
-    w = [x for x in S.get("tetik_listesi", []) if x["piyasa"] in mk][:3]
+    allw = [x for x in S.get("tetik_listesi", []) if x["piyasa"] in mk]
+    w = [x for x in allw if x.get("aktif", True)][:3]; prep = [x for x in allw if not x.get("aktif", True)][:3]
     if w:
-        L.append("\n**Tetik listesi (emir bekletilebilir):** " + "; ".join(f"{x['sym'].replace('.IS', '')} {tr(x['tetik'])} üstü kapanış → al, stop {tr(x['stop'])}" for x in w))
+        L.append("\n**Tetik listesi (emir bekletilebilir):** " + "; ".join(f"{x['sym'].replace('.IS', '')} {tr(x['tetik'])} üstü → al, stop {tr(x['stop'])}" for x in w))
+    if prep:
+        def need(x):
+            v = hv.get(x["piyasa"], {}); k = "dikkatli_seviye" if x.get("gerekli_hava", 2) == 1 else "uygun_seviye"
+            return f"{v.get('sembol', '').replace('.IS', '')} > {tr(v[k])}" if v.get(k) else "hava dönünce"
+        L.append("**Hazırlık (hava dönünce emre dönüşür):** " + "; ".join(f"{x['sym'].replace('.IS', '')} zirveye {tr(x['mesafe_atr'], 1)} ATR, tetik {tr(x['tetik'])}" for x in prep)
+                 + f" · koşul: {need(prep[0])}")
     r = [x for x in S.get("tepki_radari", []) if x["piyasa"] in mk][:3]
     if r:
         L.append("**Tepki radarı:** " + "; ".join(f"{x['sym'].replace('.IS', '')} {tr(x['bolge'])} altına sert inerse sinyal (şu an %{tr(x['uzaklik_pct'], 1)} uzakta)" for x in r))

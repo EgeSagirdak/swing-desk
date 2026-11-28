@@ -66,7 +66,8 @@ def scan():
         f = fx[b]; L = f.iloc[-1]; v = int(D.regime(f).iloc[-1]); regs[b] = v; need = max(L.sma50, L.sma200)
         flips[D.market(b) if b != "XU100.IS" else "BIST"] = dict(sembol=b, hava=D.REG_TXT[v], tarih=str(f.index[-1].date()), kapanis=round(L.close, 2),
             sma50=round(L.sma50, 2), sma200=round(L.sma200, 2),
-            uygun_icin=(f"kapanış > {need:.2f}" if L.sma50 > L.sma200 else f"50g ort. 200g ort.u yukarı kesmeli ({L.sma50:.2f} → {L.sma200:.2f}) ve kapanış > {need:.2f}"))
+            uygun_icin=(f"kapanış > {need:.2f}" if L.sma50 > L.sma200 else f"50g ort. 200g ort.u yukarı kesmeli ({L.sma50:.2f} → {L.sma200:.2f}) ve kapanış > {need:.2f}"),
+            dikkatli_icin=f"kapanış > {min(L.sma50, L.sma200):.2f}", dikkatli_seviye=round(min(L.sma50, L.sma200), 2), uygun_seviye=round(need, 2))
     sigs, watch, radar = [], [], []
     ut = float(fx["USDTRY=X"].close.iloc[-1]) if "USDTRY=X" in fx else None
     for s, f in fx.items():
@@ -83,11 +84,13 @@ def scan():
                              stop=round(stop, 4), t1=None if t1 is None else round(t1, 4), t2=None if t2 is None else round(t2, 4),
                              sma5=round(L.sma5, 4), sure_gun=D.EXIT[st]["days"], kapanis=round(L.close, 4), atr=round(L.atr, 4), tarih=str(f.index[-1].date()),
                              hava=D.REG_TXT[mr], risk_pct=rule["risk"] if mr == 2 else min(rule["risk"], 2.0), kanit=rule["txt"], score=round(rule["avgR"] + (0.05 if mr == 2 else 0), 3)))
-        if mr == 2 and f"BREAKOUT|{g}|2" in R["allow"] and not last["BREAKOUT"] and L.close > L.sma200 and L.sma50 > L.sma200 and L.atr > 0:
+        okr = {int(k.split("|")[2]) for k in R["allow"] if k.startswith(f"BREAKOUT|{g}|")}
+        if okr and not last["BREAKOUT"] and L.close > L.sma200 and L.sma50 > L.sma200 and L.atr > 0:
             gap = (L.hi55 - L.close) / L.atr
-            if 0 < gap <= 1.0:
+            if 0 < gap <= 1.5:
                 t = max(L.hi55, L.high) + 0.1 * L.atr
-                watch.append(dict(sym=s, piyasa=D.market(s), tetik=round(t, 4), stop=round(t - 2 * L.atr, 4), hedef1=round(t + 4 * L.atr, 4), mesafe_atr=round(gap, 2)))
+                watch.append(dict(sym=s, piyasa=D.market(s), tetik=round(t, 4), stop=round(t - 2 * L.atr, 4), hedef1=round(t + 4 * L.atr, 4),
+                                  mesafe_atr=round(gap, 2), aktif=mr in okr, gerekli_hava=min(okr)))
         if g in ("stock", "BIST") and L.close < L.sma200 and L.rsi2 < 30 and not last["BOUNCE"] and any(k.startswith(f"BOUNCE|{g}|") for k in R["allow"]):
             z = L.sma20 - 2 * L.atr
             if L.close > z: radar.append(dict(sym=s, piyasa=D.market(s), kapanis=round(L.close, 4), rsi2=round(L.rsi2, 1), bolge=round(z, 4), uzaklik_pct=round((L.close / z - 1) * 100, 1)))
@@ -101,7 +104,7 @@ def scan():
     os.makedirs(OUT, exist_ok=True)
     json.dump(dict(uretim_utc=now.strftime("%Y-%m-%d %H:%M"), semboller=snap), open(os.path.join(OUT, "snapshot.json"), "w"), ensure_ascii=False, default=float)
     out = dict(uretim_utc=now.strftime("%Y-%m-%d %H:%M"), sembol_sayisi=len(fx), usdtry=usdtry, hava=flips, sinyaller=sigs,
-               tetik_listesi=watch[:8], tepki_radari=radar[:8])
+               tetik_listesi=watch[:12], tepki_radari=radar[:8])
     os.makedirs(os.path.join(OUT, "history"), exist_ok=True)
     json.dump(out, open(os.path.join(OUT, "signals.json"), "w"), ensure_ascii=False, indent=1, default=float)
     hp = os.path.join(OUT, "history", now.strftime("%Y-%m-%d") + ".json")
