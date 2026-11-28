@@ -50,10 +50,10 @@ def load_all(d="data"):
         if len(df) >= 220: fx[s] = D.feats(df)
     return fx
 
-def liquid(s, L):
+def liquid(s, L, usdtry=None):
     g = D.group(s)
     if g in ("crypto", "gold"): return True
-    if g == "BIST": return L.dvol >= 50e6
+    if g == "BIST": return usdtry is not None and L.dvol / usdtry >= 1.5e6      # USD bazlı (TL enflasyon yanlılığı yok)
     return L.close >= 5 and L.dvol >= 20e6
 
 def rules():
@@ -68,10 +68,11 @@ def scan():
             sma50=round(L.sma50, 2), sma200=round(L.sma200, 2),
             uygun_icin=(f"kapanış > {need:.2f}" if L.sma50 > L.sma200 else f"50g ort. 200g ort.u yukarı kesmeli ({L.sma50:.2f} → {L.sma200:.2f}) ve kapanış > {need:.2f}"))
     sigs, watch, radar = [], [], []
+    ut = float(fx["USDTRY=X"].close.iloc[-1]) if "USDTRY=X" in fx else None
     for s, f in fx.items():
         if s in D.NOT_TRADABLE: continue
         L = f.iloc[-1]
-        if not liquid(s, L): continue
+        if not liquid(s, L, ut): continue
         g = D.group(s); mr = regs.get(D.bench(s), 1); last = {k: bool(v.iloc[-1]) for k, v in D.setups(f).items()}
         for st, ok in last.items():
             key = f"{st}|{g}|{mr}"
@@ -149,7 +150,11 @@ def backtest():
     for s, f in fx.items():
         if s in D.NOT_TRADABLE or D.bench(s) not in regs: continue
         g = D.group(s); reg = regs[D.bench(s)].reindex(f.index).ffill().values
-        liq = (f.dvol >= (50e6 if g == "BIST" else 20e6)).values if g not in ("crypto", "gold") else np.ones(len(f), bool)
+        if g in ("crypto", "gold"): liq = np.ones(len(f), bool)
+        elif g == "BIST":
+            u = fx["USDTRY=X"].close.reindex(f.index).ffill() if "USDTRY=X" in fx else None
+            liq = ((f.dvol / u) >= 1.5e6).fillna(False).values if u is not None else np.ones(len(f), bool)
+        else: liq = ((f.dvol >= 20e6) & (f.close >= 5)).values
         for st, sig in D.setups(f).items():
             sv = sig.values; i = 210
             while i < len(f) - 2:
@@ -160,17 +165,29 @@ def backtest():
                     i = f.index.searchsorted(pd.Timestamp(r["exit_date"])) + 1
                 else: i += 1
     T = pd.DataFrame(rows); T["oos"] = T.date >= "2020-01-01"
+    def ok(a, b, n):
+        return a.get("n", 0) >= n and b.get("n", 0) >= n and a["avgR"] > 0.03 and b["avgR"] > 0.05 and b["pf"] > 1.2
+    def rk(x): return 3.0 if x >= 0.3 else 2.0 if x >= 0.1 else 1.5
     allow, md = {}, ["# Backtest kanıt matrisi", "", f"{dt.datetime.utcnow():%Y-%m-%d}. {T.sym.nunique()} sembol, {len(T)} işlem. Komisyon+kayma %0,1/yön. "
+                     "IS = 2020 öncesi, OOS = 2020-bugün (kuralların görmediği dönem). Bir hücre ancak iki dönemde de pozitifse izinli. "
+                     "Hücre örneklemi küçükse, setup tüm havalarda birlikte iki dönemde de pozitif ve o havada negatif değilse düşük riskle izinli (✅*). "
                      "Not: bugünkü endeks üyeleriyle geriye test (hayatta kalan yanlılığı) sonuçları bir miktar şişirir.", "",
                      "| Setup | Grup | Hava | IS n | IS ortR | OOS n | OOS kazanç | OOS ortR | OOS PF | İzin |", "|---|---|---|---|---|---|---|---|---|---|"]
-    for (st, g, rg), d in T.groupby(["setup", "g", "reg"]):
-        a, b = D.stats(d[~d.oos].R), D.stats(d[d.oos].R)
-        ok = a.get("n", 0) >= 25 and b.get("n", 0) >= 25 and a["avgR"] > 0.03 and b["avgR"] > 0.05 and b["pf"] > 1.2
-        if ok:
-            risk = 3.0 if b["avgR"] >= 0.3 else 2.0 if b["avgR"] >= 0.1 else 1.5
-            ret = d[d.oos].ret.mean() * 100; days = d[d.oos].days.mean()
-            allow[f"{st}|{g}|{rg}"] = dict(risk=risk, avgR=b["avgR"], txt=f"2020-26 {D.REG_TXT[rg].split()[1]} havada {b['n']} işlem: %{b['win']:.0f} kazanç, ort. {b['avgR']:+.2f}R ({ret:+.1f}%), ~{days:.0f} gün")
-        md.append(f"| {st} | {g} | {D.REG_TXT[rg]} | {a.get('n', 0)} | {a.get('avgR', '-')} | {b.get('n', 0)} | {b.get('win', '-')} | {b.get('avgR', '-')} | {b.get('pf', '-')} | {'✅' if ok else '—'} |")
+    for (st, g), dg in T.groupby(["setup", "g"]):
+        pa, pb = D.stats(dg[~dg.oos].R), D.stats(dg[dg.oos].R); pooled = ok(pa, pb, 40)
+        md.append(f"| {st} | {g} | Tüm havalar | {pa.get('n', 0)} | {pa.get('avgR', '-')} | {pb.get('n', 0)} | {pb.get('win', '-')} | {pb.get('avgR', '-')} | {pb.get('pf', '-')} | {'havuz ✅' if pooled else '—'} |")
+        for rg, d in dg.groupby("reg"):
+            a, b = D.stats(d[~d.oos].R), D.stats(d[d.oos].R)
+            strict = ok(a, b, 25)
+            soft = pooled and (b.get("n", 0) < 25 or b["avgR"] > 0) and (a.get("n", 0) < 25 or a["avgR"] > -0.05)
+            mark = "✅" if strict else "✅*" if soft else "—"
+            if strict or soft:
+                src = d[d.oos] if b.get("n", 0) >= 25 else dg[dg.oos]; sb = b if b.get("n", 0) >= 25 else pb
+                ret = src.ret.mean() * 100; days = src.days.mean()
+                scope = f"{D.REG_TXT[int(rg)].split()[1]} havada" if b.get("n", 0) >= 25 else "tüm havalarda"
+                allow[f"{st}|{g}|{int(rg)}"] = dict(risk=rk(sb["avgR"]) if strict else min(2.0, rk(pb["avgR"])), avgR=sb["avgR"],
+                    txt=f"2020-26 {scope} {sb['n']} işlem: %{sb['win']:.0f} kazanç, ort. {sb['avgR']:+.2f}R ({ret:+.1f}%), ~{days:.0f} gün")
+            md.append(f"| {st} | {g} | {D.REG_TXT[int(rg)]} | {a.get('n', 0)} | {a.get('avgR', '-')} | {b.get('n', 0)} | {b.get('win', '-')} | {b.get('avgR', '-')} | {b.get('pf', '-')} | {mark} |")
     json.dump(dict(uretim=str(dt.date.today()), allow=allow), open(os.path.join(ROOT, "rules.json"), "w"), ensure_ascii=False, indent=1)
     os.makedirs(OUT, exist_ok=True); open(os.path.join(OUT, "backtest.md"), "w").write("\n".join(md) + "\n")
     print(f"backtest: {len(T)} işlem, {len(allow)} izinli hücre")
