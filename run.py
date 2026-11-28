@@ -68,6 +68,13 @@ def scan():
             sma50=round(L.sma50, 2), sma200=round(L.sma200, 2),
             uygun_icin=(f"kapanış > {need:.2f}" if L.sma50 > L.sma200 else f"50g ort. 200g ort.u yukarı kesmeli ({L.sma50:.2f} → {L.sma200:.2f}) ve kapanış > {need:.2f}"),
             dikkatli_icin=f"kapanış > {min(L.sma50, L.sma200):.2f}", dikkatli_seviye=round(min(L.sma50, L.sma200), 2), uygun_seviye=round(need, 2))
+    MG = {"ABD": {"stock", "ETF"}, "BIST": {"BIST"}, "KRIPTO": {"crypto"}, "ALTIN": {"gold"}}
+    for m, v in flips.items():
+        ac = {}
+        for k, rule in R["allow"].items():
+            st, g, rg = k.split("|")
+            if g in MG.get(m, set()): ac.setdefault(rg, []).append(f"{D.SETUP_TXT[st]} ({'ETF' if g == 'ETF' else 'hisse' if g in ('stock', 'BIST') else g}, ort. {rule['avgR']:+.2f}R)")
+        v["acilan"] = ac
     sigs, watch, radar = [], [], []
     ut = float(fx["USDTRY=X"].close.iloc[-1]) if "USDTRY=X" in fx else None
     for s, f in fx.items():

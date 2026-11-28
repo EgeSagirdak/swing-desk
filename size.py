@@ -42,7 +42,14 @@ def main():
         if "Zayıf" in v["hava"] and v.get("dikkatli_seviye"): return f" (Dikkatli için {sym} > {tr(v['dikkatli_seviye'])})"
         return f" (Uygun için {sym} > {tr(v['uygun_seviye'])})" if v.get("uygun_seviye") else ""
     L.append("Hava: " + " · ".join(f"{m} {v['hava']}{lvl(m, v)}" for m, v in hv.items() if m in mk))
-    if not cards: L.append("\n**Bugün kural geçen işlem yok.**")
+    if not cards:
+        L.append("\n**Bugün kural geçen işlem yok.**")
+        nxt = []
+        for m, v in hv.items():
+            if m not in mk or "Uygun" in v["hava"]: continue
+            rg = "1" if "Zayıf" in v["hava"] else "2"; ac = v.get("acilan", {}).get(rg, [])
+            if ac: nxt.append(f"{m} {'Dikkatli' if rg == '1' else 'Uygun'} olursa açılan: " + ", ".join(ac))
+        if nxt: L.append("Sıradaki: " + " · ".join(nxt))
     for i, c in enumerate(cards, 1):
         U = u(c["ccy"])
         L.append(f"\n**{i}) {c['sym'].replace('.IS', '')} · {c['piyasa']} · {c['ad']}** ({c['hava']})")
