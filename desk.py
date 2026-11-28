@@ -8,7 +8,9 @@ GOLD = {"GC=F", "SI=F", "GLD", "SLV", "GDX"}
 BENCH = {"BIST": "XU100.IS", "crypto": "BTC-USD", "gold": "GC=F"}
 NOT_TRADABLE = {"XU100.IS", "XU030.IS", "USDTRY=X", "^VIX", "GC=F", "SI=F"}
 REG_TXT = {2: "🟢 Uygun", 1: "🟡 Dikkatli", 0: "🔴 Zayıf"}
-SETUP_TXT = {"BREAKOUT": "Zirve kırılımı", "PULLBACK": "Trend içi geri çekilme", "BOUNCE": "Sert düşüş tepkisi", "DIP": "Trend içi kısa düşüş"}
+SETUP_TXT = {"BREAKOUT": "Zirve kırılımı", "PULLBACK": "Trend içi geri çekilme", "BOUNCE": "Sert düşüş tepkisi", "DIP": "Trend içi kısa düşüş",
+             "S_BREAKDOWN": "Dip kırılımı (short)", "S_RALLY": "Düşüş trendinde tepki satışı (short)", "S_POP": "Düşüş trendinde aşırı alım (short)"}
+SHORTS = {"S_BREAKDOWN", "S_RALLY", "S_POP"}
 
 def group(s):
     if s.endswith(".IS"): return "BIST"
@@ -60,6 +62,21 @@ def setups(f):
             "BOUNCE": (c < f.sma200) & (f.rsi2 < 5) & f.down3 & (c < f.sma20 - 2 * f.atr),
             "DIP": (c > f.sma200) & (f.rsi2 < 10)}
 
+def short_setups(f):
+    c = f.close; dn = (c < f.sma200) & (f.sma50 < f.sma200); lo55 = f.low.rolling(55).min().shift(1)
+    return {"S_BREAKDOWN": dn & (c < lo55) & (f.volr.fillna(1.5) > 1.3) & (f.rng < 0.4),
+            "S_RALLY": dn & (f.sma50 < f.sma50.shift(10)) & f.rsi14.between(50, 65) & (c < f.sma50 + 0.5 * f.atr),
+            "S_POP": (c < f.sma200) & (f.rsi2 > 90)}
+
+def neg(f):
+    """Mirror prices so a long simulation on the result equals a short on f."""
+    g = f.copy()
+    g["open"], g["high"], g["low"], g["close"], g["sma5"] = -f.open, -f.low, -f.high, -f.close, -f.sma5
+    return g
+
+def all_setups(f):
+    s = setups(f); s.update(short_setups(f)); return s
+
 def regime(f):
     c = f.close
     return pd.Series(np.where((c > f.sma200) & (f.sma50 > f.sma200) & (c > f.sma50), 2,
@@ -69,10 +86,19 @@ def regime(f):
 EXIT = {"BREAKOUT": dict(e="stop", sa=2.0, t1=2.0, t2=4.0, days=20),
         "PULLBACK": dict(e="stop", sa=2.0, t1=1.5, t2=3.0, days=15),
         "BOUNCE":   dict(e="limit", sa=2.0, days=5, rule=True),
-        "DIP":      dict(e="limit", sa=2.5, days=7, rule=True)}
+        "DIP":      dict(e="limit", sa=2.5, days=7, rule=True),
+        "S_BREAKDOWN": dict(e="stop", sa=2.0, t1=2.0, t2=4.0, days=20),
+        "S_RALLY":  dict(e="stop", sa=2.0, t1=1.5, t2=3.0, days=15),
+        "S_POP":    dict(e="limit", sa=2.5, days=7, rule=True)}
 
-def order_levels(setup, L):
-    X = EXIT[setup]
+def order_levels(setup, L, X=None):
+    """Returns real-price (entry, stop, t1, t2). For shorts: entry below, stop above, targets below."""
+    X = X or EXIT[setup]
+    if setup in SHORTS:
+        if X["e"] == "stop": entry = L.low - 0.1 * L.atr; stop = entry + X["sa"] * L.atr
+        else: entry = L.close - 0.5 * L.atr; stop = L.close + X["sa"] * L.atr
+        risk = stop - entry
+        return entry, stop, (entry - X["t1"] * risk if X.get("t1") else None), (entry - X["t2"] * risk if X.get("t2") else None)
     if X["e"] == "stop": entry = L.high + 0.1 * L.atr; stop = entry - X["sa"] * L.atr
     else: entry = L.close + 0.5 * L.atr; stop = L.close - X["sa"] * L.atr
     risk = entry - stop
@@ -81,10 +107,11 @@ def order_levels(setup, L):
     return entry, stop, t1, t2
 
 def simulate(f, i, setup, cost=0.001):
-    """Trade from signal bar i (int position). Returns dict or None (not filled) or 'open' status."""
+    """Trade from signal bar i (int position). Shorts are simulated as longs on mirrored prices."""
+    if setup in SHORTS and not f.attrs.get("neg"): f = neg(f); f.attrs["neg"] = True
     X = EXIT[setup]; n = len(f)
     if i + 1 >= n: return dict(status="bekliyor")
-    L = f.iloc[i]; entry, stop, t1, t2 = order_levels(setup, L); j = i + 1; J = f.iloc[j]
+    L = f.iloc[i]; entry, stop, t1, t2 = order_levels(setup if setup not in SHORTS else "_mirror_" + EXIT[setup]["e"], L, X); j = i + 1; J = f.iloc[j]
     if X["e"] == "stop":
         if J.high < entry: return dict(status="iptal", why="tetiklenmedi", R=0.0)
         entry = max(entry, J.open)
@@ -105,9 +132,9 @@ def simulate(f, i, setup, cost=0.001):
     else:
         last = f.iloc[-1]; w = 0.5 if half else 1.0
         open_r = ((0.5 * (t1 - entry) if half else 0) + w * (last.close - entry)) / risk
-        return dict(status="açık", entry=entry, stop=stop, R=round(open_r, 2), days=n - j, half=half)
-    R = (pnl - 2 * cost * entry) / risk
-    return dict(status="kapandı", why=why, entry=entry, R=round(R, 3), ret=(pnl - 2 * cost * entry) / entry, days=k - j + 1,
+        return dict(status="açık", entry=abs(entry), stop=abs(stop), R=round(open_r, 2), days=n - j, half=half)
+    ae = abs(entry); R = (pnl - 2 * cost * ae) / risk
+    return dict(status="kapandı", why=why, entry=abs(entry), R=round(R, 3), ret=(pnl - 2 * cost * ae) / ae, days=k - j + 1,
                 exit_date=str(f.index[k].date()))
 
 def stats(rs):

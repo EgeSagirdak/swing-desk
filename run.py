@@ -81,13 +81,13 @@ def scan():
         if s in D.NOT_TRADABLE: continue
         L = f.iloc[-1]
         if not liquid(s, L, ut): continue
-        g = D.group(s); mr = regs.get(D.bench(s), 1); last = {k: bool(v.iloc[-1]) for k, v in D.setups(f).items()}
+        g = D.group(s); mr = regs.get(D.bench(s), 1); last = {k: bool(v.iloc[-1]) for k, v in D.all_setups(f).items()}
         for st, ok in last.items():
             key = f"{st}|{g}|{mr}"
             if not ok or key not in R["allow"]: continue
             rule = R["allow"][key]; entry, stop, t1, t2 = D.order_levels(st, L)
-            if entry - stop <= 0: continue
-            sigs.append(dict(sym=s, piyasa=D.market(s), grp=g, setup=st, ad=D.SETUP_TXT[st], emir_tipi=D.EXIT[st]["e"], giris=round(entry, 4),
+            if abs(entry - stop) <= 0: continue
+            sigs.append(dict(sym=s, piyasa=D.market(s), grp=g, setup=st, yon="SHORT" if st in D.SHORTS else "LONG", ad=D.SETUP_TXT[st], emir_tipi=D.EXIT[st]["e"], giris=round(entry, 4),
                              stop=round(stop, 4), t1=None if t1 is None else round(t1, 4), t2=None if t2 is None else round(t2, 4),
                              sma5=round(L.sma5, 4), sure_gun=D.EXIT[st]["days"], kapanis=round(L.close, 4), atr=round(L.atr, 4), tarih=str(f.index[-1].date()),
                              hava=D.REG_TXT[mr], risk_pct=rule["risk"] if mr == 2 else min(rule["risk"], 2.0), kanit=rule["txt"], score=round(rule["avgR"] + (0.05 if mr == 2 else 0), 3)))
@@ -165,11 +165,12 @@ def backtest():
             u = fx["USDTRY=X"].close.reindex(f.index).ffill() if "USDTRY=X" in fx else None
             liq = ((f.dvol / u) >= 1.5e6).fillna(False).values if u is not None else np.ones(len(f), bool)
         else: liq = ((f.dvol >= 20e6) & (f.close >= 5)).values
-        for st, sig in D.setups(f).items():
-            sv = sig.values; i = 210
+        fn = D.neg(f); fn.attrs["neg"] = True
+        for st, sig in D.all_setups(f).items():
+            sv = sig.values; i = 210; ff = fn if st in D.SHORTS else f
             while i < len(f) - 2:
                 if not sv[i] or not liq[i] or reg[i] != reg[i]: i += 1; continue
-                r = D.simulate(f, i, st)
+                r = D.simulate(ff, i, st)
                 if r["status"] == "kapandı":
                     rows.append(dict(sym=s, g=g, setup=st, reg=int(reg[i]), date=f.index[i], R=r["R"], ret=r["ret"], days=r["days"]))
                     i = f.index.searchsorted(pd.Timestamp(r["exit_date"])) + 1
