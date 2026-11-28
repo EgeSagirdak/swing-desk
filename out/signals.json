@@ -1,1 +1,46 @@
-{"uretim_utc":"henuz calismadi","sinyaller":[],"hava":{},"tetik_listesi":[],"tepki_radari":[]}
+{
+ "uretim_utc": "2026-11-28 15:46",
+ "sembol_sayisi": 664,
+ "usdtry": 50.7738,
+ "hava": {
+  "BIST": {
+   "sembol": "XU100.IS",
+   "hava": "🔴 Zayıf",
+   "tarih": "2026-11-27",
+   "kapanis": 10977.0,
+   "sma50": 11804.9,
+   "sma200": 13413.95,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11804.90 → 13413.95) ve kapanış > 13413.95"
+  },
+  "ABD": {
+   "sembol": "SPY",
+   "hava": "🔴 Zayıf",
+   "tarih": "2026-11-27",
+   "kapanis": 728.32,
+   "sma50": 757.2,
+   "sma200": 730.98,
+   "uygun_icin": "kapanış > 757.20"
+  },
+  "KRIPTO": {
+   "sembol": "BTC-USD",
+   "hava": "🔴 Zayıf",
+   "tarih": "2026-11-27",
+   "kapanis": 59866.37,
+   "sma50": 74242.35,
+   "sma200": 71810.93,
+   "uygun_icin": "kapanış > 74242.35"
+  },
+  "ALTIN": {
+   "sembol": "GC=F",
+   "hava": "🔴 Zayıf",
+   "tarih": "2026-11-27",
+   "kapanis": 3639.6,
+   "sma50": 4049.2,
+   "sma200": 4415.68,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (4049.20 → 4415.68) ve kapanış > 4415.68"
+  }
+ },
+ "sinyaller": [],
+ "tetik_listesi": [],
+ "tepki_radari": []
+}
