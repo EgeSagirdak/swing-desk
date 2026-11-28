@@ -1,0 +1,40 @@
+name: desk
+on:
+  schedule:
+    - cron: '35 5 * * *'     # 08:35 TSİ - kripto/altın günlük kapanışı + önceki gün BIST/ABD
+    - cron: '40 15 * * 1-5'  # 18:40 TSİ - BIST kapanışından sonra
+    - cron: '30 22 * * 1-5'  # 01:30 TSİ - ABD kapanışından sonra
+    - cron: '15 4 * * 6'     # Cumartesi 07:15 TSİ - 15 yıllık backtest, kural matrisi yenilenir
+  workflow_dispatch:
+    inputs:
+      backtest:
+        description: "Backtest de çalışsın mı (true/false)"
+        default: "false"
+permissions:
+  contents: write
+concurrency:
+  group: desk
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Backtest (haftalık)
+        if: github.event.schedule == '15 4 * * 6' || github.event.inputs.backtest == 'true'
+        run: python run.py fetch --period 15y --dir data_bt && python run.py backtest
+      - run: python run.py fetch --period 2y
+      - run: python run.py scan
+      - name: Commit
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "desk-bot@users.noreply.github.com"
+          git add out rules.json
+          git diff --cached --quiet || git commit -q -m "desk $(date -u +%F_%H%M)"
+          git pull -q --rebase && git push -q

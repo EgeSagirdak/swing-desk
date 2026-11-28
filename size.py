@@ -1,0 +1,67 @@
+"""Claude tarafı: out/signals.json + Ege'nin nakdi -> Türkçe trade kartları.
+python3 -I size.py out/signals.json --tl 44363 --usd 307 --usdtry 50.8 --piyasa ABD,KRIPTO,ALTIN [--open NVDA,THYAO.IS] [--max 3] [--json kartlar.json]"""
+import sys, json, math, argparse
+
+CLU = {"QQQ": "tech", "SMH": "tech", "NVDA": "tech", "AMD": "tech", "AVGO": "tech", "MU": "tech", "TSM": "tech", "SPY": "idx", "IWM": "idx", "DIA": "idx",
+       "GLD": "gold", "GC=F": "gold", "SLV": "gold", "SI=F": "gold", "GDX": "gold", "BTC-USD": "crypto", "ETH-USD": "crypto", "SOL-USD": "crypto",
+       "XRP-USD": "crypto", "IBIT": "crypto", "COIN": "crypto", "MSTR": "crypto", "GARAN.IS": "tr_bank", "AKBNK.IS": "tr_bank", "YKBNK.IS": "tr_bank",
+       "ISCTR.IS": "tr_bank", "HALKB.IS": "tr_bank", "VAKBN.IS": "tr_bank", "TSKB.IS": "tr_bank", "SKBNK.IS": "tr_bank"}
+
+def tr(x, d=2):
+    s = f"{x:,.{d}f}"; return s.replace(",", "X").replace(".", ",").replace("X", ".")
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument("signals"); a.add_argument("--tl", type=float, required=True); a.add_argument("--usd", type=float, required=True)
+    a.add_argument("--usdtry", type=float, required=True); a.add_argument("--piyasa", default="BIST,ABD,KRIPTO,ALTIN")
+    a.add_argument("--open", default=""); a.add_argument("--max", type=int, default=3); a.add_argument("--json", default="")
+    o = a.parse_args(); S = json.load(open(o.signals))
+    opened = [x for x in o.open.split(",") if x]; mk = o.piyasa.split(",")
+    eq_usd = o.tl / o.usdtry + o.usd; slots = max(0, min(o.max, 3 - len(opened)))
+    used = {CLU.get(x, x) for x in opened}; per_m = {}; cards = []; left = {"TL": o.tl, "USD": o.usd}
+    for s in S["sinyaller"]:
+        if s["piyasa"] not in mk or s["sym"] in opened or len(cards) >= slots: continue
+        k = CLU.get(s["sym"], s["sym"])
+        if k in used or per_m.get(s["piyasa"], 0) >= 2: continue
+        ccy = "TL" if s["piyasa"] == "BIST" else "USD"; eq = eq_usd * (o.usdtry if ccy == "TL" else 1)
+        per = s["giris"] - s["stop"]
+        if per <= 0: continue
+        notional = min(max(eq * s["risk_pct"] / 100 / per * s["giris"], 0.15 * eq), 0.40 * eq)
+        qty = notional / s["giris"]; qty = math.floor(qty) if ccy == "TL" else round(qty, 3)
+        if qty <= 0 or qty * per / eq * 100 > 4.0: continue          # Ege kuralı: stop kaybı en fazla %4
+        cash = left[ccy]; cost = qty * s["giris"]; left[ccy] = max(0.0, cash - cost)
+        s.update(adet=qty, tutar=round(cost, 2), risk=round(qty * per, 2), pos_pct=round(cost / eq * 100, 1),
+                 risk_pct_gercek=round(qty * per / eq * 100, 2), ccy=ccy, nakit_eksik=round(max(0, cost - cash), 2))
+        cards.append(s); used.add(k); per_m[s["piyasa"]] = per_m.get(s["piyasa"], 0) + 1
+    u = lambda c: "TL" if c == "TL" else "$"
+    L = [f"Sermaye ≈ {tr(eq_usd * o.usdtry, 0)} TL ({tr(eq_usd, 0)} $) · açık pozisyon: {', '.join(opened) or 'yok'} · boş slot: {slots}"]
+    hv = S.get("hava", {})
+    L.append("Hava: " + " · ".join(f"{m} {v['hava']}" for m, v in hv.items() if m in mk or m == "ABD"))
+    if not cards: L.append("\n**Bugün kural geçen işlem yok.**")
+    for i, c in enumerate(cards, 1):
+        U = u(c["ccy"])
+        L.append(f"\n**{i}) {c['sym'].replace('.IS', '')} · {c['piyasa']} · {c['ad']}** ({c['hava']})")
+        if c["emir_tipi"] == "stop":
+            L.append(f"Emir: ALIŞ-STOP {tr(c['giris'])} {U} (stop-limit, limit {tr(c['giris'] * 1.003)}) · yalnızca sonraki seans, tetiklenmezse iptal")
+        else:
+            L.append(f"Emir: LİMİT ALIŞ {tr(c['giris'])} {U} · açılıştan önce gir, açılış daha düşükse oradan dolar · dolmazsa gün sonu iptal")
+        L.append(f"Stop: {tr(c['stop'])} {U} (zarar-durdur, iptal edene kadar geçerli)")
+        if c.get("t1"):
+            L.append(f"Hedef 1: {tr(c['t1'])} {U} → yarısını sat, stopu giriş fiyatına çek · Hedef 2: {tr(c['t2'])} {U} · en geç {c['sure_gun']} işlem günü")
+        else:
+            L.append(f"Çıkış: günlük kapanış 5 günlük ortalamanın (bugün {tr(c['sma5'])}) üstüne çıkınca ertesi açılışta sat · en geç {c['sure_gun']} işlem günü")
+        q = tr(c["adet"], 0 if c["ccy"] == "TL" else 3)
+        L.append(f"Miktar: {q} adet ≈ {tr(c['tutar'], 0)} {U} (portföyün %{tr(c['pos_pct'], 0)}'i) · stop olursa kayıp ≈ {tr(c['risk'], 0)} {U} (%{tr(c['risk_pct_gercek'], 1)})")
+        if c["nakit_eksik"] > 0:
+            L.append(f"⚠️ {c['ccy']} nakit yetmiyor: {tr(c['nakit_eksik'], 0)} {U} eksik" + (f" (≈ {tr(c['nakit_eksik'] * o.usdtry, 0)} TL çevir)" if c["ccy"] == "USD" else ""))
+        L.append(f"Geçmiş: {c['kanit']}")
+    w = [x for x in S.get("tetik_listesi", []) if x["piyasa"] in mk][:3]
+    if w:
+        L.append("\n**Tetik listesi (emir bekletilebilir):** " + "; ".join(f"{x['sym'].replace('.IS', '')} {tr(x['tetik'])} üstü kapanış → al, stop {tr(x['stop'])}" for x in w))
+    r = [x for x in S.get("tepki_radari", []) if x["piyasa"] in mk][:3]
+    if r:
+        L.append("**Tepki radarı:** " + "; ".join(f"{x['sym'].replace('.IS', '')} {tr(x['bolge'])} altına sert inerse sinyal (şu an %{tr(x['uzaklik_pct'], 1)} uzakta)" for x in r))
+    print("\n".join(L))
+    if o.json: json.dump(cards, open(o.json, "w"), ensure_ascii=False, indent=1, default=float)
+
+if __name__ == "__main__": main()
