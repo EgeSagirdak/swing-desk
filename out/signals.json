@@ -1,19 +1,19 @@
 {
- "uretim_utc": "2026-12-02 00:16",
+ "uretim_utc": "2026-12-02 13:16",
  "sembol_sayisi": 664,
  "usdtry": 50.8289,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-11-30",
-   "kapanis": 10944.9,
-   "sma50": 11758.11,
-   "sma200": 13399.69,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11758.11 → 13399.69) ve kapanış > 13399.69",
-   "dikkatli_icin": "kapanış > 11758.11",
-   "dikkatli_seviye": 11758.11,
-   "uygun_seviye": 13399.69,
+   "tarih": "2026-12-01",
+   "kapanis": 11140.6,
+   "sma50": 11714.17,
+   "sma200": 13386.46,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11714.17 → 13386.46) ve kapanış > 13386.46",
+   "dikkatli_icin": "kapanış > 11714.17",
+   "dikkatli_seviye": 11714.17,
+   "uygun_seviye": 13386.46,
    "acilan": {
     "1": [
      "Zirve kırılımı (hisse, ort. +0.37R)"
@@ -44,27 +44,27 @@
   "KRIPTO": {
    "sembol": "BTC-USD",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-11-30",
-   "kapanis": 59535.66,
-   "sma50": 72835.92,
-   "sma200": 71500.98,
-   "uygun_icin": "kapanış > 72835.92",
-   "dikkatli_icin": "kapanış > 71500.98",
-   "dikkatli_seviye": 71500.98,
-   "uygun_seviye": 72835.92,
+   "tarih": "2026-12-01",
+   "kapanis": 59621.58,
+   "sma50": 72393.1,
+   "sma200": 71403.76,
+   "uygun_icin": "kapanış > 72393.10",
+   "dikkatli_icin": "kapanış > 71403.76",
+   "dikkatli_seviye": 71403.76,
+   "uygun_seviye": 72393.1,
    "acilan": {}
   },
   "ALTIN": {
    "sembol": "GC=F",
    "hava": "🔴 Zayıf",
    "tarih": "2026-12-01",
-   "kapanis": 3624.3,
-   "sma50": 4018.82,
-   "sma200": 4402.16,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (4018.82 → 4402.16) ve kapanış > 4402.16",
-   "dikkatli_icin": "kapanış > 4018.82",
-   "dikkatli_seviye": 4018.82,
-   "uygun_seviye": 4402.16,
+   "kapanis": 3627.7,
+   "sma50": 4018.89,
+   "sma200": 4402.17,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (4018.89 → 4402.17) ve kapanış > 4402.17",
+   "dikkatli_icin": "kapanış > 4018.89",
+   "dikkatli_seviye": 4018.89,
+   "uygun_seviye": 4402.17,
    "acilan": {}
   }
  },
@@ -96,10 +96,20 @@
   {
    "sym": "ENERY.IS",
    "piyasa": "BIST",
-   "tetik": 14.9973,
-   "stop": 14.0505,
-   "hedef1": 16.8911,
-   "mesafe_atr": 0.8,
+   "tetik": 14.9966,
+   "stop": 14.0645,
+   "hedef1": 16.8608,
+   "mesafe_atr": 0.41,
+   "aktif": false,
+   "gerekli_hava": 1
+  },
+  {
+   "sym": "BRSAN.IS",
+   "piyasa": "BIST",
+   "tetik": 717.1166,
+   "stop": 664.7837,
+   "hedef1": 821.7825,
+   "mesafe_atr": 0.75,
    "aktif": false,
    "gerekli_hava": 1
   }
