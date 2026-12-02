@@ -1,0 +1,24 @@
+[
+ {
+  "sym": "XLV",
+  "piyasa": "ABD",
+  "grp": "ETF",
+  "setup": "PULLBACK",
+  "yon": "LONG",
+  "ad": "Trend içi geri çekilme",
+  "emir_tipi": "stop",
+  "giris": 184.8592,
+  "stop": 177.8752,
+  "t1": 195.3351,
+  "t2": 205.811,
+  "sma5": 183.338,
+  "sure_gun": 15,
+  "kapanis": 180.79,
+  "atr": 3.492,
+  "tarih": "2026-12-01",
+  "hava": "🟡 Dikkatli",
+  "risk_pct": 2.0,
+  "kanit": "2020-26 Dikkatli havada 90 işlem: %61 kazanç, ort. +0.31R (+1.2%), ~12 gün",
+  "score": 0.309
+ }
+]

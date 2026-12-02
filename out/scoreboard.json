@@ -1,1 +1,10 @@
-[]
+[
+ {
+  "tarih": "2026-12-01",
+  "sym": "XLV",
+  "piyasa": "ABD",
+  "setup": "PULLBACK",
+  "kart": true,
+  "status": "bekliyor"
+ }
+]

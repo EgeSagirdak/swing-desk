@@ -1,7 +1,7 @@
 {
- "uretim_utc": "2026-12-01 11:09",
+ "uretim_utc": "2026-12-02 00:16",
  "sembol_sayisi": 664,
- "usdtry": 50.7932,
+ "usdtry": 50.8289,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
@@ -27,14 +27,14 @@
   "ABD": {
    "sembol": "SPY",
    "hava": "🟡 Dikkatli",
-   "tarih": "2026-11-30",
-   "kapanis": 732.92,
-   "sma50": 756.63,
-   "sma200": 731.27,
-   "uygun_icin": "kapanış > 756.63",
-   "dikkatli_icin": "kapanış > 731.27",
-   "dikkatli_seviye": 731.27,
-   "uygun_seviye": 756.63,
+   "tarih": "2026-12-01",
+   "kapanis": 739.05,
+   "sma50": 755.94,
+   "sma200": 731.58,
+   "uygun_icin": "kapanış > 755.94",
+   "dikkatli_icin": "kapanış > 731.58",
+   "dikkatli_seviye": 731.58,
+   "uygun_seviye": 755.94,
    "acilan": {
     "1": [
      "Trend içi geri çekilme (ETF, ort. +0.31R)"
@@ -57,18 +57,41 @@
   "ALTIN": {
    "sembol": "GC=F",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-11-30",
-   "kapanis": 3665.8,
-   "sma50": 4034.02,
-   "sma200": 4409.27,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (4034.02 → 4409.27) ve kapanış > 4409.27",
-   "dikkatli_icin": "kapanış > 4034.02",
-   "dikkatli_seviye": 4034.02,
-   "uygun_seviye": 4409.27,
+   "tarih": "2026-12-01",
+   "kapanis": 3624.3,
+   "sma50": 4018.82,
+   "sma200": 4402.16,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (4018.82 → 4402.16) ve kapanış > 4402.16",
+   "dikkatli_icin": "kapanış > 4018.82",
+   "dikkatli_seviye": 4018.82,
+   "uygun_seviye": 4402.16,
    "acilan": {}
   }
  },
- "sinyaller": [],
+ "sinyaller": [
+  {
+   "sym": "XLV",
+   "piyasa": "ABD",
+   "grp": "ETF",
+   "setup": "PULLBACK",
+   "yon": "LONG",
+   "ad": "Trend içi geri çekilme",
+   "emir_tipi": "stop",
+   "giris": 184.8592,
+   "stop": 177.8752,
+   "t1": 195.3351,
+   "t2": 205.811,
+   "sma5": 183.338,
+   "sure_gun": 15,
+   "kapanis": 180.79,
+   "atr": 3.492,
+   "tarih": "2026-12-01",
+   "hava": "🟡 Dikkatli",
+   "risk_pct": 2.0,
+   "kanit": "2020-26 Dikkatli havada 90 işlem: %61 kazanç, ort. +0.31R (+1.2%), ~12 gün",
+   "score": 0.309
+  }
+ ],
  "tetik_listesi": [
   {
    "sym": "ENERY.IS",
