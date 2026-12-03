@@ -1,19 +1,19 @@
 {
- "uretim_utc": "2026-12-03 17:29",
+ "uretim_utc": "2026-12-03 21:45",
  "sembol_sayisi": 663,
- "usdtry": 50.8555,
+ "usdtry": 50.8627,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-03",
-   "kapanis": 10888.2,
-   "sma50": 11625.07,
-   "sma200": 13354.63,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11625.07 → 13354.63) ve kapanış > 13354.63",
-   "dikkatli_icin": "kapanış > 11625.07",
-   "dikkatli_seviye": 11625.07,
-   "uygun_seviye": 13354.63,
+   "tarih": "2026-12-02",
+   "kapanis": 11107.6,
+   "sma50": 11672.34,
+   "sma200": 13371.09,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11672.34 → 13371.09) ve kapanış > 13371.09",
+   "dikkatli_icin": "kapanış > 11672.34",
+   "dikkatli_seviye": 11672.34,
+   "uygun_seviye": 13371.09,
    "acilan": {
     "1": [
      "Zirve kırılımı (hisse, ort. +0.37R)"
@@ -27,14 +27,14 @@
   "ABD": {
    "sembol": "SPY",
    "hava": "🟡 Dikkatli",
-   "tarih": "2026-12-02",
-   "kapanis": 738.86,
-   "sma50": 755.25,
-   "sma200": 731.88,
-   "uygun_icin": "kapanış > 755.25",
-   "dikkatli_icin": "kapanış > 731.88",
-   "dikkatli_seviye": 731.88,
-   "uygun_seviye": 755.25,
+   "tarih": "2026-12-03",
+   "kapanis": 739.18,
+   "sma50": 754.68,
+   "sma200": 732.18,
+   "uygun_icin": "kapanış > 754.68",
+   "dikkatli_icin": "kapanış > 732.18",
+   "dikkatli_seviye": 732.18,
+   "uygun_seviye": 754.68,
    "acilan": {
     "1": [
      "Trend içi geri çekilme (ETF, ort. +0.31R)"
@@ -68,15 +68,48 @@
    "acilan": {}
   }
  },
- "sinyaller": [],
+ "sinyaller": [
+  {
+   "sym": "XLF",
+   "piyasa": "ABD",
+   "grp": "ETF",
+   "setup": "PULLBACK",
+   "yon": "LONG",
+   "ad": "Trend içi geri çekilme",
+   "emir_tipi": "stop",
+   "giris": 56.72,
+   "stop": 54.82,
+   "t1": 59.57,
+   "t2": 62.42,
+   "sma5": 56.936,
+   "sure_gun": 15,
+   "kapanis": 56.6,
+   "atr": 0.95,
+   "tarih": "2026-12-03",
+   "hava": "🟡 Dikkatli",
+   "risk_pct": 2.0,
+   "kanit": "2020-26 Dikkatli havada 90 işlem: %61 kazanç, ort. +0.31R (+1.2%), ~12 gün",
+   "score": 0.309
+  }
+ ],
  "tetik_listesi": [
+  {
+   "sym": "ENERY.IS",
+   "piyasa": "BIST",
+   "tetik": 14.9964,
+   "stop": 14.068,
+   "hedef1": 16.8532,
+   "mesafe_atr": 0.11,
+   "aktif": false,
+   "gerekli_hava": 1
+  },
   {
    "sym": "ALARK.IS",
    "piyasa": "BIST",
-   "tetik": 111.9056,
-   "stop": 103.793,
-   "hedef1": 128.1309,
-   "mesafe_atr": 0.91,
+   "tetik": 114.8145,
+   "stop": 106.524,
+   "hedef1": 131.3955,
+   "mesafe_atr": 1.25,
    "aktif": false,
    "gerekli_hava": 1
   }
