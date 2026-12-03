@@ -1,19 +1,19 @@
 {
- "uretim_utc": "2026-12-03 05:32",
+ "uretim_utc": "2026-12-03 17:29",
  "sembol_sayisi": 663,
  "usdtry": 50.8555,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-02",
-   "kapanis": 11107.6,
-   "sma50": 11672.34,
-   "sma200": 13371.09,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11672.34 → 13371.09) ve kapanış > 13371.09",
-   "dikkatli_icin": "kapanış > 11672.34",
-   "dikkatli_seviye": 11672.34,
-   "uygun_seviye": 13371.09,
+   "tarih": "2026-12-03",
+   "kapanis": 10888.2,
+   "sma50": 11625.07,
+   "sma200": 13354.63,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11625.07 → 13354.63) ve kapanış > 13354.63",
+   "dikkatli_icin": "kapanış > 11625.07",
+   "dikkatli_seviye": 11625.07,
+   "uygun_seviye": 13354.63,
    "acilan": {
     "1": [
      "Zirve kırılımı (hisse, ort. +0.37R)"
@@ -44,14 +44,14 @@
   "KRIPTO": {
    "sembol": "BTC-USD",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-01",
-   "kapanis": 59621.58,
-   "sma50": 72393.1,
-   "sma200": 71403.76,
-   "uygun_icin": "kapanış > 72393.10",
-   "dikkatli_icin": "kapanış > 71403.76",
-   "dikkatli_seviye": 71403.76,
-   "uygun_seviye": 72393.1,
+   "tarih": "2026-12-02",
+   "kapanis": 58867.99,
+   "sma50": 71908.56,
+   "sma200": 71307.44,
+   "uygun_icin": "kapanış > 71908.56",
+   "dikkatli_icin": "kapanış > 71307.44",
+   "dikkatli_seviye": 71307.44,
+   "uygun_seviye": 71908.56,
    "acilan": {}
   },
   "ALTIN": {
@@ -71,22 +71,12 @@
  "sinyaller": [],
  "tetik_listesi": [
   {
-   "sym": "ENERY.IS",
+   "sym": "ALARK.IS",
    "piyasa": "BIST",
-   "tetik": 14.9966,
-   "stop": 14.0645,
-   "hedef1": 16.8608,
-   "mesafe_atr": 0.41,
-   "aktif": false,
-   "gerekli_hava": 1
-  },
-  {
-   "sym": "BRSAN.IS",
-   "piyasa": "BIST",
-   "tetik": 717.1166,
-   "stop": 664.7837,
-   "hedef1": 821.7825,
-   "mesafe_atr": 0.75,
+   "tetik": 111.9056,
+   "stop": 103.793,
+   "hedef1": 128.1309,
+   "mesafe_atr": 0.91,
    "aktif": false,
    "gerekli_hava": 1
   }
