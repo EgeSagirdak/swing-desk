@@ -5,6 +5,10 @@
   "piyasa": "ABD",
   "setup": "PULLBACK",
   "kart": true,
-  "status": "bekliyor"
+  "status": "açık",
+  "entry": 184.85919161744172,
+  "stop": 177.8752494053261,
+  "R": -0.15,
+  "days": 1.0
  }
 ]
