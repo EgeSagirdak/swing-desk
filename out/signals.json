@@ -1,7 +1,7 @@
 {
- "uretim_utc": "2026-12-04 11:13",
+ "uretim_utc": "2026-12-04 22:44",
  "sembol_sayisi": 662,
- "usdtry": 50.8845,
+ "usdtry": 50.9624,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
@@ -26,15 +26,15 @@
   },
   "ABD": {
    "sembol": "SPY",
-   "hava": "🟡 Dikkatli",
-   "tarih": "2026-12-03",
-   "kapanis": 739.18,
-   "sma50": 754.68,
-   "sma200": 732.18,
-   "uygun_icin": "kapanış > 754.68",
-   "dikkatli_icin": "kapanış > 732.18",
-   "dikkatli_seviye": 732.18,
-   "uygun_seviye": 754.68,
+   "hava": "🔴 Zayıf",
+   "tarih": "2026-12-04",
+   "kapanis": 728.08,
+   "sma50": 753.89,
+   "sma200": 732.42,
+   "uygun_icin": "kapanış > 753.89",
+   "dikkatli_icin": "kapanış > 732.42",
+   "dikkatli_seviye": 732.42,
+   "uygun_seviye": 753.89,
    "acilan": {
     "1": [
      "Trend içi geri çekilme (ETF, ort. +0.31R)"
@@ -68,30 +68,7 @@
    "acilan": {}
   }
  },
- "sinyaller": [
-  {
-   "sym": "XLF",
-   "piyasa": "ABD",
-   "grp": "ETF",
-   "setup": "PULLBACK",
-   "yon": "LONG",
-   "ad": "Trend içi geri çekilme",
-   "emir_tipi": "stop",
-   "giris": 56.725,
-   "stop": 54.8257,
-   "t1": 59.5739,
-   "t2": 62.4229,
-   "sma5": 56.936,
-   "sure_gun": 15,
-   "kapanis": 56.6,
-   "atr": 0.9496,
-   "tarih": "2026-12-03",
-   "hava": "🟡 Dikkatli",
-   "risk_pct": 2.0,
-   "kanit": "2020-26 Dikkatli havada 90 işlem: %61 kazanç, ort. +0.31R (+1.2%), ~12 gün",
-   "score": 0.309
-  }
- ],
+ "sinyaller": [],
  "tetik_listesi": [
   {
    "sym": "ALARK.IS",
