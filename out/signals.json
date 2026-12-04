@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-04 06:19",
+ "uretim_utc": "2026-12-04 11:13",
  "sembol_sayisi": 662,
  "usdtry": 50.8845,
  "hava": {
@@ -44,14 +44,14 @@
   "KRIPTO": {
    "sembol": "BTC-USD",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-02",
-   "kapanis": 58867.99,
-   "sma50": 71908.56,
-   "sma200": 71307.44,
-   "uygun_icin": "kapanış > 71908.56",
-   "dikkatli_icin": "kapanış > 71307.44",
-   "dikkatli_seviye": 71307.44,
-   "uygun_seviye": 71908.56,
+   "tarih": "2026-12-03",
+   "kapanis": 52760.89,
+   "sma50": 71332.52,
+   "sma200": 71184.1,
+   "uygun_icin": "kapanış > 71332.52",
+   "dikkatli_icin": "kapanış > 71184.10",
+   "dikkatli_seviye": 71184.1,
+   "uygun_seviye": 71332.52,
    "acilan": {}
   },
   "ALTIN": {
@@ -94,22 +94,12 @@
  ],
  "tetik_listesi": [
   {
-   "sym": "ENERY.IS",
-   "piyasa": "BIST",
-   "tetik": 14.9964,
-   "stop": 14.068,
-   "hedef1": 16.8532,
-   "mesafe_atr": 0.11,
-   "aktif": false,
-   "gerekli_hava": 1
-  },
-  {
    "sym": "ALARK.IS",
    "piyasa": "BIST",
-   "tetik": 114.8145,
-   "stop": 106.524,
-   "hedef1": 131.3955,
-   "mesafe_atr": 1.25,
+   "tetik": 111.9056,
+   "stop": 103.793,
+   "hedef1": 128.1309,
+   "mesafe_atr": 0.91,
    "aktif": false,
    "gerekli_hava": 1
   }
