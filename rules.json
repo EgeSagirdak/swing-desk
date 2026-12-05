@@ -1,15 +1,15 @@
 {
- "uretim": "2026-11-28",
+ "uretim": "2026-12-05",
  "allow": {
   "BREAKOUT|BIST|1": {
    "risk": 3.0,
-   "avgR": 0.372,
-   "txt": "2020-26 Dikkatli havada 185 işlem: %49 kazanç, ort. +0.37R (+2.5%), ~13 gün"
+   "avgR": 0.379,
+   "txt": "2020-26 Dikkatli havada 184 işlem: %50 kazanç, ort. +0.38R (+2.5%), ~13 gün"
   },
   "BREAKOUT|BIST|2": {
    "risk": 3.0,
-   "avgR": 0.588,
-   "txt": "2020-26 Uygun havada 958 işlem: %57 kazanç, ort. +0.59R (+4.8%), ~12 gün"
+   "avgR": 0.598,
+   "txt": "2020-26 Uygun havada 955 işlem: %57 kazanç, ort. +0.60R (+4.8%), ~12 gün"
   },
   "PULLBACK|BIST|2": {
    "risk": 2.0,

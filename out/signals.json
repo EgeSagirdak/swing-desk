@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-05 03:48",
+ "uretim_utc": "2026-12-05 13:28",
  "sembol_sayisi": 662,
  "usdtry": 50.9838,
  "hava": {
@@ -16,10 +16,10 @@
    "uygun_seviye": 13337.54,
    "acilan": {
     "1": [
-     "Zirve kırılımı (hisse, ort. +0.37R)"
+     "Zirve kırılımı (hisse, ort. +0.38R)"
     ],
     "2": [
-     "Zirve kırılımı (hisse, ort. +0.59R)",
+     "Zirve kırılımı (hisse, ort. +0.60R)",
      "Trend içi geri çekilme (hisse, ort. +0.16R)"
     ]
    }
@@ -44,27 +44,27 @@
   "KRIPTO": {
    "sembol": "BTC-USD",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-03",
-   "kapanis": 52760.89,
-   "sma50": 71332.52,
-   "sma200": 71184.1,
-   "uygun_icin": "kapanış > 71332.52",
-   "dikkatli_icin": "kapanış > 71184.10",
-   "dikkatli_seviye": 71184.1,
-   "uygun_seviye": 71332.52,
+   "tarih": "2026-12-04",
+   "kapanis": 45358.29,
+   "sma50": 70596.86,
+   "sma200": 71026.12,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (70596.86 → 71026.12) ve kapanış > 71026.12",
+   "dikkatli_icin": "kapanış > 70596.86",
+   "dikkatli_seviye": 70596.86,
+   "uygun_seviye": 71026.12,
    "acilan": {}
   },
   "ALTIN": {
    "sembol": "GC=F",
    "hava": "🔴 Zayıf",
    "tarih": "2026-12-04",
-   "kapanis": 3820.1,
-   "sma50": 3984.45,
-   "sma200": 4383.96,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3984.45 → 4383.96) ve kapanış > 4383.96",
-   "dikkatli_icin": "kapanış > 3984.45",
-   "dikkatli_seviye": 3984.45,
-   "uygun_seviye": 4383.96,
+   "kapanis": 3783.3,
+   "sma50": 3983.71,
+   "sma200": 4383.78,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3983.71 → 4383.78) ve kapanış > 4383.78",
+   "dikkatli_icin": "kapanış > 3983.71",
+   "dikkatli_seviye": 3983.71,
+   "uygun_seviye": 4383.78,
    "acilan": {}
   }
  },
@@ -73,10 +73,10 @@
   {
    "sym": "ALARK.IS",
    "piyasa": "BIST",
-   "tetik": 111.9056,
-   "stop": 103.793,
-   "hedef1": 128.1309,
-   "mesafe_atr": 0.91,
+   "tetik": 111.9017,
+   "stop": 103.8685,
+   "hedef1": 127.9679,
+   "mesafe_atr": 0.52,
    "aktif": false,
    "gerekli_hava": 1
   }
