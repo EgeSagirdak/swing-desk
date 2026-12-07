@@ -1,19 +1,19 @@
 {
- "uretim_utc": "2026-12-06 14:40",
- "sembol_sayisi": 662,
+ "uretim_utc": "2026-12-07 17:29",
+ "sembol_sayisi": 664,
  "usdtry": 50.9838,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-04",
-   "kapanis": 10922.5,
-   "sma50": 11585.75,
-   "sma200": 13337.54,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11585.75 → 13337.54) ve kapanış > 13337.54",
-   "dikkatli_icin": "kapanış > 11585.75",
-   "dikkatli_seviye": 11585.75,
-   "uygun_seviye": 13337.54,
+   "tarih": "2026-12-07",
+   "kapanis": 10692.37,
+   "sma50": 11541.61,
+   "sma200": 13319.87,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11541.61 → 13319.87) ve kapanış > 13319.87",
+   "dikkatli_icin": "kapanış > 11541.61",
+   "dikkatli_seviye": 11541.61,
+   "uygun_seviye": 13319.87,
    "acilan": {
     "1": [
      "Zirve kırılımı (hisse, ort. +0.38R)"
@@ -44,14 +44,14 @@
   "KRIPTO": {
    "sembol": "BTC-USD",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-05",
-   "kapanis": 43018.34,
-   "sma50": 69827.21,
-   "sma200": 70857.46,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (69827.21 → 70857.46) ve kapanış > 70857.46",
-   "dikkatli_icin": "kapanış > 69827.21",
-   "dikkatli_seviye": 69827.21,
-   "uygun_seviye": 70857.46,
+   "tarih": "2026-12-06",
+   "kapanis": 46408.95,
+   "sma50": 69127.75,
+   "sma200": 70702.22,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (69127.75 → 70702.22) ve kapanış > 70702.22",
+   "dikkatli_icin": "kapanış > 69127.75",
+   "dikkatli_seviye": 69127.75,
+   "uygun_seviye": 70702.22,
    "acilan": {}
   },
   "ALTIN": {
@@ -73,10 +73,10 @@
   {
    "sym": "ALARK.IS",
    "piyasa": "BIST",
-   "tetik": 111.9017,
-   "stop": 103.8685,
-   "hedef1": 127.9679,
-   "mesafe_atr": 0.52,
+   "tetik": 111.9023,
+   "stop": 103.8572,
+   "hedef1": 127.9924,
+   "mesafe_atr": 0.89,
    "aktif": false,
    "gerekli_hava": 1
   }
