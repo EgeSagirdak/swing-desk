@@ -1,19 +1,19 @@
 {
- "uretim_utc": "2026-12-08 07:51",
+ "uretim_utc": "2026-12-08 17:07",
  "sembol_sayisi": 664,
  "usdtry": 50.9794,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-07",
-   "kapanis": 10692.4,
-   "sma50": 11541.61,
-   "sma200": 13319.87,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11541.61 → 13319.87) ve kapanış > 13319.87",
-   "dikkatli_icin": "kapanış > 11541.61",
-   "dikkatli_seviye": 11541.61,
-   "uygun_seviye": 13319.87,
+   "tarih": "2026-12-08",
+   "kapanis": 10665.3,
+   "sma50": 11503.06,
+   "sma200": 13301.9,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11503.06 → 13301.90) ve kapanış > 13301.90",
+   "dikkatli_icin": "kapanış > 11503.06",
+   "dikkatli_seviye": 11503.06,
+   "uygun_seviye": 13301.9,
    "acilan": {
     "1": [
      "Zirve kırılımı (hisse, ort. +0.38R)"
@@ -69,17 +69,6 @@
   }
  },
  "sinyaller": [],
- "tetik_listesi": [
-  {
-   "sym": "ALARK.IS",
-   "piyasa": "BIST",
-   "tetik": 111.9017,
-   "stop": 103.8685,
-   "hedef1": 127.9679,
-   "mesafe_atr": 0.52,
-   "aktif": false,
-   "gerekli_hava": 1
-  }
- ],
+ "tetik_listesi": [],
  "tepki_radari": []
 }
