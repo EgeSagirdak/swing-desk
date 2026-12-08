@@ -1,13 +1,13 @@
 {
- "uretim_utc": "2026-12-07 17:29",
+ "uretim_utc": "2026-12-08 04:36",
  "sembol_sayisi": 664,
- "usdtry": 50.9838,
+ "usdtry": 50.9794,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
    "hava": "🔴 Zayıf",
    "tarih": "2026-12-07",
-   "kapanis": 10692.37,
+   "kapanis": 10692.4,
    "sma50": 11541.61,
    "sma200": 13319.87,
    "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11541.61 → 13319.87) ve kapanış > 13319.87",
@@ -27,14 +27,14 @@
   "ABD": {
    "sembol": "SPY",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-04",
-   "kapanis": 728.08,
-   "sma50": 753.89,
-   "sma200": 732.42,
-   "uygun_icin": "kapanış > 753.89",
-   "dikkatli_icin": "kapanış > 732.42",
-   "dikkatli_seviye": 732.42,
-   "uygun_seviye": 753.89,
+   "tarih": "2026-12-07",
+   "kapanis": 721.14,
+   "sma50": 752.89,
+   "sma200": 732.61,
+   "uygun_icin": "kapanış > 752.89",
+   "dikkatli_icin": "kapanış > 732.61",
+   "dikkatli_seviye": 732.61,
+   "uygun_seviye": 752.89,
    "acilan": {
     "1": [
      "Trend içi geri çekilme (ETF, ort. +0.31R)"
@@ -57,14 +57,14 @@
   "ALTIN": {
    "sembol": "GC=F",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-04",
-   "kapanis": 3783.3,
-   "sma50": 3983.71,
-   "sma200": 4383.78,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3983.71 → 4383.78) ve kapanış > 4383.78",
-   "dikkatli_icin": "kapanış > 3983.71",
-   "dikkatli_seviye": 3983.71,
-   "uygun_seviye": 4383.78,
+   "tarih": "2026-12-07",
+   "kapanis": 3797.4,
+   "sma50": 3973.23,
+   "sma200": 4377.36,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3973.23 → 4377.36) ve kapanış > 4377.36",
+   "dikkatli_icin": "kapanış > 3973.23",
+   "dikkatli_seviye": 3973.23,
+   "uygun_seviye": 4377.36,
    "acilan": {}
   }
  },
@@ -73,10 +73,10 @@
   {
    "sym": "ALARK.IS",
    "piyasa": "BIST",
-   "tetik": 111.9023,
-   "stop": 103.8572,
-   "hedef1": 127.9924,
-   "mesafe_atr": 0.89,
+   "tetik": 111.9017,
+   "stop": 103.8685,
+   "hedef1": 127.9679,
+   "mesafe_atr": 0.52,
    "aktif": false,
    "gerekli_hava": 1
   }
