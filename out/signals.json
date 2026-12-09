@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-09 01:27",
+ "uretim_utc": "2026-12-09 07:03",
  "sembol_sayisi": 664,
  "usdtry": 51.0186,
  "hava": {
@@ -58,13 +58,13 @@
    "sembol": "GC=F",
    "hava": "🔴 Zayıf",
    "tarih": "2026-12-08",
-   "kapanis": 3780.7,
-   "sma50": 3965.23,
-   "sma200": 4370.07,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3965.23 → 4370.07) ve kapanış > 4370.07",
-   "dikkatli_icin": "kapanış > 3965.23",
-   "dikkatli_seviye": 3965.23,
-   "uygun_seviye": 4370.07,
+   "kapanis": 3797.1,
+   "sma50": 3965.56,
+   "sma200": 4370.16,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3965.56 → 4370.16) ve kapanış > 4370.16",
+   "dikkatli_icin": "kapanış > 3965.56",
+   "dikkatli_seviye": 3965.56,
+   "uygun_seviye": 4370.16,
    "acilan": {}
   }
  },
