@@ -1,13 +1,13 @@
 {
- "uretim_utc": "2026-12-09 19:22",
+ "uretim_utc": "2026-12-10 05:56",
  "sembol_sayisi": 664,
- "usdtry": 51.0186,
+ "usdtry": 51.0648,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
    "hava": "🔴 Zayıf",
    "tarih": "2026-12-09",
-   "kapanis": 10812.17,
+   "kapanis": 10812.2,
    "sma50": 11473.49,
    "sma200": 13286.94,
    "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11473.49 → 13286.94) ve kapanış > 13286.94",
@@ -27,14 +27,14 @@
   "ABD": {
    "sembol": "SPY",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-08",
-   "kapanis": 724.36,
-   "sma50": 752.06,
-   "sma200": 732.84,
-   "uygun_icin": "kapanış > 752.06",
-   "dikkatli_icin": "kapanış > 732.84",
-   "dikkatli_seviye": 732.84,
-   "uygun_seviye": 752.06,
+   "tarih": "2026-12-09",
+   "kapanis": 724.75,
+   "sma50": 751.28,
+   "sma200": 733.06,
+   "uygun_icin": "kapanış > 751.28",
+   "dikkatli_icin": "kapanış > 733.06",
+   "dikkatli_seviye": 733.06,
+   "uygun_seviye": 751.28,
    "acilan": {
     "1": [
      "Trend içi geri çekilme (ETF, ort. +0.31R)"
@@ -57,14 +57,14 @@
   "ALTIN": {
    "sembol": "GC=F",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-08",
-   "kapanis": 3797.1,
-   "sma50": 3965.56,
-   "sma200": 4370.16,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3965.56 → 4370.16) ve kapanış > 4370.16",
-   "dikkatli_icin": "kapanış > 3965.56",
-   "dikkatli_seviye": 3965.56,
-   "uygun_seviye": 4370.16,
+   "tarih": "2026-12-09",
+   "kapanis": 3801.8,
+   "sma50": 3958.0,
+   "sma200": 4363.28,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3958.00 → 4363.28) ve kapanış > 4363.28",
+   "dikkatli_icin": "kapanış > 3958.00",
+   "dikkatli_seviye": 3958.0,
+   "uygun_seviye": 4363.28,
    "acilan": {}
   }
  },
