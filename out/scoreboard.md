@@ -1,11 +1,11 @@
 # İleriye dönük karne (otomatik)
 
-Güncelleme: 2026-12-10 10:43 UTC. Kart = her piyasada günün ilk 2 sinyali.
+Güncelleme: 2026-12-10 21:17 UTC. Kart = her piyasada günün ilk 2 sinyali.
 
-- **Kartlar**: 0 kapanan işlem, kazanma %-, ort. -R, kâr faktörü -
-- **Tüm sinyaller**: 0 kapanan işlem, kazanma %-, ort. -R, kâr faktörü -
+- **Kartlar**: 1 kapanan işlem, kazanma %0.0, ort. -1.05R, kâr faktörü 0.0
+- **Tüm sinyaller**: 1 kapanan işlem, kazanma %0.0, ort. -1.05R, kâr faktörü 0.0
 
 | Tarih | Sembol | Setup | Durum | R |
 |---|---|---|---|---|
-| 2026-12-03 | XLF | PULLBACK | açık | -0.4 |
-| 2026-12-01 | XLV | PULLBACK | açık | -0.15 |
+| 2026-12-03 | XLF | PULLBACK | kapandı (stop) | -1.05 |
+| 2026-12-01 | XLV | PULLBACK | açık | -0.75 |

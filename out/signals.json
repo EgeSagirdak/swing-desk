@@ -1,7 +1,7 @@
 {
- "uretim_utc": "2026-12-10 10:43",
+ "uretim_utc": "2026-12-10 21:17",
  "sembol_sayisi": 664,
- "usdtry": 51.0648,
+ "usdtry": 51.0916,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
@@ -27,14 +27,14 @@
   "ABD": {
    "sembol": "SPY",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-09",
-   "kapanis": 724.75,
-   "sma50": 751.28,
-   "sma200": 733.06,
-   "uygun_icin": "kapanış > 751.28",
-   "dikkatli_icin": "kapanış > 733.06",
-   "dikkatli_seviye": 733.06,
-   "uygun_seviye": 751.28,
+   "tarih": "2026-12-10",
+   "kapanis": 703.72,
+   "sma50": 750.1,
+   "sma200": 733.14,
+   "uygun_icin": "kapanış > 750.10",
+   "dikkatli_icin": "kapanış > 733.14",
+   "dikkatli_seviye": 733.14,
+   "uygun_seviye": 750.1,
    "acilan": {
     "1": [
      "Trend içi geri çekilme (ETF, ort. +0.31R)"
