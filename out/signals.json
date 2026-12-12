@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-12 11:57",
+ "uretim_utc": "2026-12-12 19:46",
  "sembol_sayisi": 664,
  "usdtry": 51.1839,
  "hava": {
@@ -16,7 +16,7 @@
    "uygun_seviye": 13255.04,
    "acilan": {
     "1": [
-     "Zirve kırılımı (hisse, ort. +0.38R)"
+     "Zirve kırılımı (hisse, ort. +0.37R)"
     ],
     "2": [
      "Zirve kırılımı (hisse, ort. +0.60R)",
@@ -37,7 +37,7 @@
    "uygun_seviye": 748.92,
    "acilan": {
     "1": [
-     "Trend içi geri çekilme (ETF, ort. +0.31R)"
+     "Trend içi geri çekilme (ETF, ort. +0.29R)"
     ]
    }
   },
