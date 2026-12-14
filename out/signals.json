@@ -1,7 +1,7 @@
 {
- "uretim_utc": "2026-12-13 20:17",
+ "uretim_utc": "2026-12-14 23:16",
  "sembol_sayisi": 664,
- "usdtry": 51.1839,
+ "usdtry": 51.213,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
@@ -27,14 +27,14 @@
   "ABD": {
    "sembol": "SPY",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-11",
-   "kapanis": 705.29,
-   "sma50": 748.92,
-   "sma200": 733.24,
-   "uygun_icin": "kapanış > 748.92",
-   "dikkatli_icin": "kapanış > 733.24",
-   "dikkatli_seviye": 733.24,
-   "uygun_seviye": 748.92,
+   "tarih": "2026-12-14",
+   "kapanis": 697.43,
+   "sma50": 747.47,
+   "sma200": 733.32,
+   "uygun_icin": "kapanış > 747.47",
+   "dikkatli_icin": "kapanış > 733.32",
+   "dikkatli_seviye": 733.32,
+   "uygun_seviye": 747.47,
    "acilan": {
     "1": [
      "Trend içi geri çekilme (ETF, ort. +0.29R)"
@@ -44,14 +44,14 @@
   "KRIPTO": {
    "sembol": "BTC-USD",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-12",
-   "kapanis": 47602.06,
-   "sma50": 64994.15,
-   "sma200": 69835.93,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (64994.15 → 69835.93) ve kapanış > 69835.93",
-   "dikkatli_icin": "kapanış > 64994.15",
-   "dikkatli_seviye": 64994.15,
-   "uygun_seviye": 69835.93,
+   "tarih": "2026-12-13",
+   "kapanis": 47585.77,
+   "sma50": 64330.05,
+   "sma200": 69702.13,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (64330.05 → 69702.13) ve kapanış > 69702.13",
+   "dikkatli_icin": "kapanış > 64330.05",
+   "dikkatli_seviye": 64330.05,
+   "uygun_seviye": 69702.13,
    "acilan": {}
   },
   "ALTIN": {
