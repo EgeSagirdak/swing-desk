@@ -1,7 +1,7 @@
 {
- "uretim_utc": "2026-12-16 16:18",
+ "uretim_utc": "2026-12-16 22:46",
  "sembol_sayisi": 664,
- "usdtry": 51.1574,
+ "usdtry": 51.2873,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
@@ -27,14 +27,14 @@
   "ABD": {
    "sembol": "SPY",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-15",
-   "kapanis": 688.57,
-   "sma50": 745.75,
-   "sma200": 733.36,
-   "uygun_icin": "kapanış > 745.75",
-   "dikkatli_icin": "kapanış > 733.36",
-   "dikkatli_seviye": 733.36,
-   "uygun_seviye": 745.75,
+   "tarih": "2026-12-16",
+   "kapanis": 696.15,
+   "sma50": 744.09,
+   "sma200": 733.47,
+   "uygun_icin": "kapanış > 744.09",
+   "dikkatli_icin": "kapanış > 733.47",
+   "dikkatli_seviye": 733.47,
+   "uygun_seviye": 744.09,
    "acilan": {
     "1": [
      "Trend içi geri çekilme (ETF, ort. +0.29R)"
@@ -73,10 +73,10 @@
   {
    "sym": "BRSAN.IS",
    "piyasa": "BIST",
-   "tetik": 716.9992,
-   "stop": 667.0145,
-   "hedef1": 816.9688,
-   "mesafe_atr": 1.4,
+   "tetik": 717.0376,
+   "stop": 666.2848,
+   "hedef1": 818.5433,
+   "mesafe_atr": 1.24,
    "aktif": false,
    "gerekli_hava": 1
   }
