@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-16 07:28",
+ "uretim_utc": "2026-12-16 09:57",
  "sembol_sayisi": 664,
  "usdtry": 51.1574,
  "hava": {
@@ -69,6 +69,17 @@
   }
  },
  "sinyaller": [],
- "tetik_listesi": [],
+ "tetik_listesi": [
+  {
+   "sym": "BRSAN.IS",
+   "piyasa": "BIST",
+   "tetik": 717.0376,
+   "stop": 666.2848,
+   "hedef1": 818.5433,
+   "mesafe_atr": 1.24,
+   "aktif": false,
+   "gerekli_hava": 1
+  }
+ ],
  "tepki_radari": []
 }
