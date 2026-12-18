@@ -1,19 +1,19 @@
 {
- "uretim_utc": "2026-12-18 01:40",
+ "uretim_utc": "2026-12-18 11:35",
  "sembol_sayisi": 664,
  "usdtry": 51.256,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-16",
-   "kapanis": 10707.8,
-   "sma50": 11329.97,
-   "sma200": 13208.8,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11329.97 → 13208.80) ve kapanış > 13208.80",
-   "dikkatli_icin": "kapanış > 11329.97",
-   "dikkatli_seviye": 11329.97,
-   "uygun_seviye": 13208.8,
+   "tarih": "2026-12-17",
+   "kapanis": 10891.5,
+   "sma50": 11305.34,
+   "sma200": 13194.67,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11305.34 → 13194.67) ve kapanış > 13194.67",
+   "dikkatli_icin": "kapanış > 11305.34",
+   "dikkatli_seviye": 11305.34,
+   "uygun_seviye": 13194.67,
    "acilan": {
     "1": [
      "Zirve kırılımı (hisse, ort. +0.37R)"
@@ -27,14 +27,14 @@
   "ABD": {
    "sembol": "SPY",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-16",
-   "kapanis": 696.15,
-   "sma50": 744.09,
-   "sma200": 733.47,
-   "uygun_icin": "kapanış > 744.09",
-   "dikkatli_icin": "kapanış > 733.47",
-   "dikkatli_seviye": 733.47,
-   "uygun_seviye": 744.09,
+   "tarih": "2026-12-17",
+   "kapanis": 719.14,
+   "sma50": 742.93,
+   "sma200": 733.66,
+   "uygun_icin": "kapanış > 742.93",
+   "dikkatli_icin": "kapanış > 733.66",
+   "dikkatli_seviye": 733.66,
+   "uygun_seviye": 742.93,
    "acilan": {
     "1": [
      "Trend içi geri çekilme (ETF, ort. +0.29R)"
@@ -44,27 +44,27 @@
   "KRIPTO": {
    "sembol": "BTC-USD",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-16",
-   "kapanis": 43988.54,
-   "sma50": 62191.72,
-   "sma200": 69268.41,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (62191.72 → 69268.41) ve kapanış > 69268.41",
-   "dikkatli_icin": "kapanış > 62191.72",
-   "dikkatli_seviye": 62191.72,
-   "uygun_seviye": 69268.41,
+   "tarih": "2026-12-17",
+   "kapanis": 44772.54,
+   "sma50": 61461.82,
+   "sma200": 69124.38,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (61461.82 → 69124.38) ve kapanış > 69124.38",
+   "dikkatli_icin": "kapanış > 61461.82",
+   "dikkatli_seviye": 61461.82,
+   "uygun_seviye": 69124.38,
    "acilan": {}
   },
   "ALTIN": {
    "sembol": "GC=F",
    "hava": "🔴 Zayıf",
    "tarih": "2026-12-17",
-   "kapanis": 3725.0,
-   "sma50": 3902.9,
-   "sma200": 4318.5,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3902.90 → 4318.50) ve kapanış > 4318.50",
-   "dikkatli_icin": "kapanış > 3902.90",
-   "dikkatli_seviye": 3902.9,
-   "uygun_seviye": 4318.5,
+   "kapanis": 3734.6,
+   "sma50": 3903.09,
+   "sma200": 4318.54,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3903.09 → 4318.54) ve kapanış > 4318.54",
+   "dikkatli_icin": "kapanış > 3903.09",
+   "dikkatli_seviye": 3903.09,
+   "uygun_seviye": 4318.54,
    "acilan": {}
   }
  },
@@ -73,10 +73,10 @@
   {
    "sym": "BRSAN.IS",
    "piyasa": "BIST",
-   "tetik": 716.9992,
-   "stop": 667.0145,
-   "hedef1": 816.9688,
-   "mesafe_atr": 1.4,
+   "tetik": 716.985,
+   "stop": 667.2849,
+   "hedef1": 816.3853,
+   "mesafe_atr": 0.7,
    "aktif": false,
    "gerekli_hava": 1
   }
