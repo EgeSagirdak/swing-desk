@@ -1,19 +1,19 @@
 {
- "uretim_utc": "2026-12-18 20:01",
+ "uretim_utc": "2026-12-19 01:33",
  "sembol_sayisi": 664,
- "usdtry": 51.256,
+ "usdtry": 51.4065,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-18",
-   "kapanis": 11009.96,
-   "sma50": 11281.27,
-   "sma200": 13182.99,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11281.27 → 13182.99) ve kapanış > 13182.99",
-   "dikkatli_icin": "kapanış > 11281.27",
-   "dikkatli_seviye": 11281.27,
-   "uygun_seviye": 13182.99,
+   "tarih": "2026-12-17",
+   "kapanis": 10891.5,
+   "sma50": 11305.34,
+   "sma200": 13194.67,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11305.34 → 13194.67) ve kapanış > 13194.67",
+   "dikkatli_icin": "kapanış > 11305.34",
+   "dikkatli_seviye": 11305.34,
+   "uygun_seviye": 13194.67,
    "acilan": {
     "1": [
      "Zirve kırılımı (hisse, ort. +0.37R)"
@@ -57,14 +57,14 @@
   "ALTIN": {
    "sembol": "GC=F",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-17",
-   "kapanis": 3734.6,
-   "sma50": 3903.09,
-   "sma200": 4318.54,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3903.09 → 4318.54) ve kapanış > 4318.54",
-   "dikkatli_icin": "kapanış > 3903.09",
-   "dikkatli_seviye": 3903.09,
-   "uygun_seviye": 4318.54,
+   "tarih": "2026-12-18",
+   "kapanis": 3675.1,
+   "sma50": 3893.45,
+   "sma200": 4311.53,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3893.45 → 4311.53) ve kapanış > 4311.53",
+   "dikkatli_icin": "kapanış > 3893.45",
+   "dikkatli_seviye": 3893.45,
+   "uygun_seviye": 4311.53,
    "acilan": {}
   }
  },
@@ -73,20 +73,10 @@
   {
    "sym": "BRSAN.IS",
    "piyasa": "BIST",
-   "tetik": 716.9361,
-   "stop": 668.2145,
-   "hedef1": 814.3792,
-   "mesafe_atr": 0.82,
-   "aktif": false,
-   "gerekli_hava": 1
-  },
-  {
-   "sym": "ALARK.IS",
-   "piyasa": "BIST",
-   "tetik": 111.8598,
-   "stop": 104.6647,
-   "hedef1": 126.2499,
-   "mesafe_atr": 1.2,
+   "tetik": 716.985,
+   "stop": 667.2849,
+   "hedef1": 816.3853,
+   "mesafe_atr": 0.7,
    "aktif": false,
    "gerekli_hava": 1
   }
