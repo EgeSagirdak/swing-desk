@@ -1,6 +1,6 @@
 # İleriye dönük karne (otomatik)
 
-Güncelleme: 2026-12-19 01:33 UTC. Kart = her piyasada günün ilk 2 sinyali.
+Güncelleme: 2026-12-19 10:09 UTC. Kart = her piyasada günün ilk 2 sinyali.
 
 - **Kartlar**: 2 kapanan işlem, kazanma %0.0, ort. -1.051R, kâr faktörü 0.0
 - **Tüm sinyaller**: 2 kapanan işlem, kazanma %0.0, ort. -1.051R, kâr faktörü 0.0
