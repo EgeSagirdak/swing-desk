@@ -1,7 +1,7 @@
 {
- "uretim_utc": "2026-12-19 10:59",
+ "uretim_utc": "2026-12-20 11:05",
  "sembol_sayisi": 664,
- "usdtry": 51.4065,
+ "usdtry": 51.365,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
@@ -44,14 +44,14 @@
   "KRIPTO": {
    "sembol": "BTC-USD",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-18",
-   "kapanis": 45702.83,
-   "sma50": 60820.38,
-   "sma200": 68996.29,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (60820.38 → 68996.29) ve kapanış > 68996.29",
-   "dikkatli_icin": "kapanış > 60820.38",
-   "dikkatli_seviye": 60820.38,
-   "uygun_seviye": 68996.29,
+   "tarih": "2026-12-19",
+   "kapanis": 47046.84,
+   "sma50": 60217.35,
+   "sma200": 68898.01,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (60217.35 → 68898.01) ve kapanış > 68898.01",
+   "dikkatli_icin": "kapanış > 60217.35",
+   "dikkatli_seviye": 60217.35,
+   "uygun_seviye": 68898.01,
    "acilan": {}
   },
   "ALTIN": {
