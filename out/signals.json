@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-22 03:29",
+ "uretim_utc": "2026-12-22 12:56",
  "sembol_sayisi": 664,
  "usdtry": 51.3191,
  "hava": {
@@ -44,27 +44,27 @@
   "KRIPTO": {
    "sembol": "BTC-USD",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-20",
-   "kapanis": 46406.33,
-   "sma50": 59596.78,
-   "sma200": 68809.97,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (59596.78 → 68809.97) ve kapanış > 68809.97",
-   "dikkatli_icin": "kapanış > 59596.78",
-   "dikkatli_seviye": 59596.78,
-   "uygun_seviye": 68809.97,
+   "tarih": "2026-12-21",
+   "kapanis": 44984.32,
+   "sma50": 58931.5,
+   "sma200": 68715.88,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (58931.50 → 68715.88) ve kapanış > 68715.88",
+   "dikkatli_icin": "kapanış > 58931.50",
+   "dikkatli_seviye": 58931.5,
+   "uygun_seviye": 68715.88,
    "acilan": {}
   },
   "ALTIN": {
    "sembol": "GC=F",
    "hava": "🔴 Zayıf",
    "tarih": "2026-12-21",
-   "kapanis": 3637.9,
-   "sma50": 3881.94,
-   "sma200": 4303.94,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3881.94 → 4303.94) ve kapanış > 4303.94",
-   "dikkatli_icin": "kapanış > 3881.94",
-   "dikkatli_seviye": 3881.94,
-   "uygun_seviye": 4303.94,
+   "kapanis": 3635.9,
+   "sma50": 3881.9,
+   "sma200": 4303.93,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3881.90 → 4303.93) ve kapanış > 4303.93",
+   "dikkatli_icin": "kapanış > 3881.90",
+   "dikkatli_seviye": 3881.9,
+   "uygun_seviye": 4303.93,
    "acilan": {}
   }
  },
@@ -73,20 +73,30 @@
   {
    "sym": "BRSAN.IS",
    "piyasa": "BIST",
-   "tetik": 716.9361,
-   "stop": 668.2145,
-   "hedef1": 814.3792,
-   "mesafe_atr": 0.82,
+   "tetik": 716.8764,
+   "stop": 669.3492,
+   "hedef1": 811.9307,
+   "mesafe_atr": 0.8,
    "aktif": false,
    "gerekli_hava": 1
   },
   {
    "sym": "ALARK.IS",
    "piyasa": "BIST",
-   "tetik": 111.8598,
-   "stop": 104.6647,
-   "hedef1": 126.2499,
+   "tetik": 111.8491,
+   "stop": 104.8679,
+   "hedef1": 125.8113,
    "mesafe_atr": 1.2,
+   "aktif": false,
+   "gerekli_hava": 1
+  },
+  {
+   "sym": "ENERY.IS",
+   "piyasa": "BIST",
+   "tetik": 16.413,
+   "stop": 15.5536,
+   "hedef1": 18.1318,
+   "mesafe_atr": 1.3,
    "aktif": false,
    "gerekli_hava": 1
   }
