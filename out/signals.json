@@ -1,19 +1,19 @@
 {
- "uretim_utc": "2026-12-24 12:45",
+ "uretim_utc": "2026-12-24 20:50",
  "sembol_sayisi": 664,
  "usdtry": 51.4857,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-23",
-   "kapanis": 10949.4,
-   "sma50": 11207.46,
-   "sma200": 13153.1,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11207.46 → 13153.10) ve kapanış > 13153.10",
-   "dikkatli_icin": "kapanış > 11207.46",
-   "dikkatli_seviye": 11207.46,
-   "uygun_seviye": 13153.1,
+   "tarih": "2026-12-24",
+   "kapanis": 11094.44,
+   "sma50": 11186.98,
+   "sma200": 13144.6,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11186.98 → 13144.60) ve kapanış > 13144.60",
+   "dikkatli_icin": "kapanış > 11186.98",
+   "dikkatli_seviye": 11186.98,
+   "uygun_seviye": 13144.6,
    "acilan": {
     "1": [
      "Zirve kırılımı (hisse, ort. +0.37R)"
