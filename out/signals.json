@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2026-12-24 02:54",
+ "uretim_utc": "2026-12-24 12:45",
  "sembol_sayisi": 664,
  "usdtry": 51.4857,
  "hava": {
@@ -44,27 +44,27 @@
   "KRIPTO": {
    "sembol": "BTC-USD",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-22",
-   "kapanis": 47983.52,
-   "sma50": 58357.62,
-   "sma200": 68651.19,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (58357.62 → 68651.19) ve kapanış > 68651.19",
-   "dikkatli_icin": "kapanış > 58357.62",
-   "dikkatli_seviye": 58357.62,
-   "uygun_seviye": 68651.19,
+   "tarih": "2026-12-23",
+   "kapanis": 46998.79,
+   "sma50": 57750.7,
+   "sma200": 68581.84,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (57750.70 → 68581.84) ve kapanış > 68581.84",
+   "dikkatli_icin": "kapanış > 57750.70",
+   "dikkatli_seviye": 57750.7,
+   "uygun_seviye": 68581.84,
    "acilan": {}
   },
   "ALTIN": {
    "sembol": "GC=F",
    "hava": "🔴 Zayıf",
    "tarih": "2026-12-23",
-   "kapanis": 3640.3,
-   "sma50": 3859.5,
-   "sma200": 4288.44,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3859.50 → 4288.44) ve kapanış > 4288.44",
-   "dikkatli_icin": "kapanış > 3859.50",
-   "dikkatli_seviye": 3859.5,
-   "uygun_seviye": 4288.44,
+   "kapanis": 3618.6,
+   "sma50": 3859.06,
+   "sma200": 4288.33,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3859.06 → 4288.33) ve kapanış > 4288.33",
+   "dikkatli_icin": "kapanış > 3859.06",
+   "dikkatli_seviye": 3859.06,
+   "uygun_seviye": 4288.33,
    "acilan": {}
   }
  },
@@ -114,37 +114,6 @@
    "score": 0.294
   }
  ],
- "tetik_listesi": [
-  {
-   "sym": "ENERY.IS",
-   "piyasa": "BIST",
-   "tetik": 16.4134,
-   "stop": 15.5454,
-   "hedef1": 18.1494,
-   "mesafe_atr": 0.39,
-   "aktif": false,
-   "gerekli_hava": 1
-  },
-  {
-   "sym": "ALARK.IS",
-   "piyasa": "BIST",
-   "tetik": 111.8398,
-   "stop": 105.0431,
-   "hedef1": 125.4334,
-   "mesafe_atr": 1.35,
-   "aktif": false,
-   "gerekli_hava": 1
-  },
-  {
-   "sym": "BRSAN.IS",
-   "piyasa": "BIST",
-   "tetik": 716.8388,
-   "stop": 670.0635,
-   "hedef1": 810.3892,
-   "mesafe_atr": 1.41,
-   "aktif": false,
-   "gerekli_hava": 1
-  }
- ],
+ "tetik_listesi": [],
  "tepki_radari": []
 }
