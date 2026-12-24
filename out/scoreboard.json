@@ -7,9 +7,9 @@
   "kart": true,
   "status": "kapandı",
   "why": "stop",
-  "entry": 184.11785151674795,
+  "entry": 184.11785151674837,
   "R": -1.053,
-  "ret": -0.039779788853775394,
+  "ret": -0.039779788853823314,
   "days": 10.0,
   "exit_date": "2026-12-15"
  },
@@ -23,8 +23,24 @@
   "why": "stop",
   "entry": 56.898424876401634,
   "R": -1.05,
-  "ret": -0.04216682881241985,
+  "ret": -0.04216682881242335,
   "days": 5.0,
   "exit_date": "2026-12-10"
+ },
+ {
+  "tarih": "2026-12-23",
+  "sym": "XLV",
+  "piyasa": "ABD",
+  "setup": "PULLBACK",
+  "kart": true,
+  "status": "bekliyor"
+ },
+ {
+  "tarih": "2026-12-23",
+  "sym": "XLP",
+  "piyasa": "ABD",
+  "setup": "PULLBACK",
+  "kart": true,
+  "status": "bekliyor"
  }
 ]

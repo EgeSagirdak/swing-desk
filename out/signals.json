@@ -1,19 +1,19 @@
 {
- "uretim_utc": "2026-12-23 20:54",
+ "uretim_utc": "2026-12-24 02:54",
  "sembol_sayisi": 664,
- "usdtry": 51.4592,
+ "usdtry": 51.4857,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
    "hava": "🔴 Zayıf",
    "tarih": "2026-12-23",
-   "kapanis": 10949.43,
-   "sma50": 11233.88,
-   "sma200": 13163.84,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11233.88 → 13163.84) ve kapanış > 13163.84",
-   "dikkatli_icin": "kapanış > 11233.88",
-   "dikkatli_seviye": 11233.88,
-   "uygun_seviye": 13163.84,
+   "kapanis": 10949.4,
+   "sma50": 11207.46,
+   "sma200": 13153.1,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11207.46 → 13153.10) ve kapanış > 13153.10",
+   "dikkatli_icin": "kapanış > 11207.46",
+   "dikkatli_seviye": 11207.46,
+   "uygun_seviye": 13153.1,
    "acilan": {
     "1": [
      "Zirve kırılımı (hisse, ort. +0.37R)"
@@ -26,15 +26,15 @@
   },
   "ABD": {
    "sembol": "SPY",
-   "hava": "🔴 Zayıf",
-   "tarih": "2026-12-21",
-   "kapanis": 731.48,
-   "sma50": 738.74,
-   "sma200": 731.88,
-   "uygun_icin": "kapanış > 738.74",
-   "dikkatli_icin": "kapanış > 731.88",
-   "dikkatli_seviye": 731.88,
-   "uygun_seviye": 738.74,
+   "hava": "🟡 Dikkatli",
+   "tarih": "2026-12-23",
+   "kapanis": 734.44,
+   "sma50": 736.98,
+   "sma200": 732.49,
+   "uygun_icin": "kapanış > 736.98",
+   "dikkatli_icin": "kapanış > 732.49",
+   "dikkatli_seviye": 732.49,
+   "uygun_seviye": 736.98,
    "acilan": {
     "1": [
      "Trend içi geri çekilme (ETF, ort. +0.29R)"
@@ -57,18 +57,94 @@
   "ALTIN": {
    "sembol": "GC=F",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-22",
-   "kapanis": 3607.3,
-   "sma50": 3870.24,
-   "sma200": 4296.44,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3870.24 → 4296.44) ve kapanış > 4296.44",
-   "dikkatli_icin": "kapanış > 3870.24",
-   "dikkatli_seviye": 3870.24,
-   "uygun_seviye": 4296.44,
+   "tarih": "2026-12-23",
+   "kapanis": 3640.3,
+   "sma50": 3859.5,
+   "sma200": 4288.44,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3859.50 → 4288.44) ve kapanış > 4288.44",
+   "dikkatli_icin": "kapanış > 3859.50",
+   "dikkatli_seviye": 3859.5,
+   "uygun_seviye": 4288.44,
    "acilan": {}
   }
  },
- "sinyaller": [],
- "tetik_listesi": [],
+ "sinyaller": [
+  {
+   "sym": "XLV",
+   "piyasa": "ABD",
+   "grp": "ETF",
+   "setup": "PULLBACK",
+   "yon": "LONG",
+   "ad": "Trend içi geri çekilme",
+   "emir_tipi": "stop",
+   "giris": 180.4048,
+   "stop": 174.5092,
+   "t1": 189.2481,
+   "t2": 198.0914,
+   "sma5": 178.1546,
+   "sure_gun": 15,
+   "kapanis": 179.76,
+   "atr": 2.9478,
+   "tarih": "2026-12-23",
+   "hava": "🟡 Dikkatli",
+   "risk_pct": 2.0,
+   "kanit": "2020-26 Dikkatli havada 91 işlem: %60 kazanç, ort. +0.29R (+1.1%), ~12 gün",
+   "score": 0.294
+  },
+  {
+   "sym": "XLP",
+   "piyasa": "ABD",
+   "grp": "ETF",
+   "setup": "PULLBACK",
+   "yon": "LONG",
+   "ad": "Trend içi geri çekilme",
+   "emir_tipi": "stop",
+   "giris": 88.6448,
+   "stop": 85.9492,
+   "t1": 92.6881,
+   "t2": 96.7314,
+   "sma5": 87.7958,
+   "sure_gun": 15,
+   "kapanis": 88.37,
+   "atr": 1.3478,
+   "tarih": "2026-12-23",
+   "hava": "🟡 Dikkatli",
+   "risk_pct": 2.0,
+   "kanit": "2020-26 Dikkatli havada 91 işlem: %60 kazanç, ort. +0.29R (+1.1%), ~12 gün",
+   "score": 0.294
+  }
+ ],
+ "tetik_listesi": [
+  {
+   "sym": "ENERY.IS",
+   "piyasa": "BIST",
+   "tetik": 16.4134,
+   "stop": 15.5454,
+   "hedef1": 18.1494,
+   "mesafe_atr": 0.39,
+   "aktif": false,
+   "gerekli_hava": 1
+  },
+  {
+   "sym": "ALARK.IS",
+   "piyasa": "BIST",
+   "tetik": 111.8398,
+   "stop": 105.0431,
+   "hedef1": 125.4334,
+   "mesafe_atr": 1.35,
+   "aktif": false,
+   "gerekli_hava": 1
+  },
+  {
+   "sym": "BRSAN.IS",
+   "piyasa": "BIST",
+   "tetik": 716.8388,
+   "stop": 670.0635,
+   "hedef1": 810.3892,
+   "mesafe_atr": 1.41,
+   "aktif": false,
+   "gerekli_hava": 1
+  }
+ ],
  "tepki_radari": []
 }
