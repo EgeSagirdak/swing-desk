@@ -1,19 +1,19 @@
 {
- "uretim_utc": "2026-12-25 12:34",
+ "uretim_utc": "2026-12-25 20:50",
  "sembol_sayisi": 664,
  "usdtry": 51.6168,
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-24",
-   "kapanis": 11094.4,
-   "sma50": 11186.98,
-   "sma200": 13144.6,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11186.98 → 13144.60) ve kapanış > 13144.60",
-   "dikkatli_icin": "kapanış > 11186.98",
-   "dikkatli_seviye": 11186.98,
-   "uygun_seviye": 13144.6,
+   "tarih": "2026-12-25",
+   "kapanis": 11073.51,
+   "sma50": 11167.05,
+   "sma200": 13136.46,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11167.05 → 13136.46) ve kapanış > 13136.46",
+   "dikkatli_icin": "kapanış > 11167.05",
+   "dikkatli_seviye": 11167.05,
+   "uygun_seviye": 13136.46,
    "acilan": {
     "1": [
      "Zirve kırılımı (hisse, ort. +0.37R)"
@@ -69,6 +69,17 @@
   }
  },
  "sinyaller": [],
- "tetik_listesi": [],
+ "tetik_listesi": [
+  {
+   "sym": "THYAO.IS",
+   "piyasa": "BIST",
+   "tetik": 345.6503,
+   "stop": 327.6439,
+   "hedef1": 381.6632,
+   "mesafe_atr": 0.83,
+   "aktif": false,
+   "gerekli_hava": 1
+  }
+ ],
  "tepki_radari": []
 }
