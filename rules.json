@@ -1,5 +1,5 @@
 {
- "uretim": "2026-12-19",
+ "uretim": "2026-12-26",
  "allow": {
   "BREAKOUT|BIST|1": {
    "risk": 3.0,
@@ -9,7 +9,7 @@
   "BREAKOUT|BIST|2": {
    "risk": 3.0,
    "avgR": 0.597,
-   "txt": "2020-26 Uygun havada 956 işlem: %57 kazanç, ort. +0.60R (+4.8%), ~12 gün"
+   "txt": "2020-26 Uygun havada 957 işlem: %57 kazanç, ort. +0.60R (+4.8%), ~12 gün"
   },
   "PULLBACK|BIST|2": {
    "risk": 2.0,
