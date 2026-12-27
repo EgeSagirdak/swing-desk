@@ -1,13 +1,13 @@
 # Backtest kanıt matrisi
 
-2026-12-26. 659 sembol, 144690 işlem. Komisyon+kayma %0,1/yön. IS = 2020 öncesi, OOS = 2020-bugün (kuralların görmediği dönem). Bir hücre ancak iki dönemde de pozitifse izinli. Hücre örneklemi küçükse, setup tüm havalarda birlikte iki dönemde de pozitif ve o havada negatif değilse düşük riskle izinli (✅*). Not: bugünkü endeks üyeleriyle geriye test (hayatta kalan yanlılığı) sonuçları bir miktar şişirir.
+2026-12-27. 659 sembol, 144518 işlem. Komisyon+kayma %0,1/yön. IS = 2020 öncesi, OOS = 2020-bugün (kuralların görmediği dönem). Bir hücre ancak iki dönemde de pozitifse izinli. Hücre örneklemi küçükse, setup tüm havalarda birlikte iki dönemde de pozitif ve o havada negatif değilse düşük riskle izinli (✅*). Not: bugünkü endeks üyeleriyle geriye test (hayatta kalan yanlılığı) sonuçları bir miktar şişirir.
 
 | Setup | Grup | Hava | IS n | IS ortR | OOS n | OOS kazanç | OOS ortR | OOS PF | İzin |
 |---|---|---|---|---|---|---|---|---|---|
-| BOUNCE | BIST | Tüm havalar | 562 | -0.03 | 1284 | 57.6 | -0.035 | 0.88 | — |
-| BOUNCE | BIST | 🔴 Zayıf | 376 | 0.017 | 546 | 57.0 | -0.023 | 0.92 | — |
-| BOUNCE | BIST | 🟡 Dikkatli | 124 | -0.115 | 495 | 61.2 | 0.007 | 1.02 | — |
-| BOUNCE | BIST | 🟢 Uygun | 62 | -0.142 | 243 | 51.9 | -0.145 | 0.56 | — |
+| BOUNCE | BIST | Tüm havalar | 562 | -0.031 | 1257 | 57.9 | -0.019 | 0.93 | — |
+| BOUNCE | BIST | 🔴 Zayıf | 376 | 0.016 | 540 | 57.0 | -0.02 | 0.93 | — |
+| BOUNCE | BIST | 🟡 Dikkatli | 124 | -0.115 | 477 | 61.6 | 0.045 | 1.17 | — |
+| BOUNCE | BIST | 🟢 Uygun | 62 | -0.142 | 240 | 52.5 | -0.142 | 0.57 | — |
 | BOUNCE | ETF | Tüm havalar | 126 | -0.051 | 209 | 61.7 | 0.118 | 1.39 | — |
 | BOUNCE | ETF | 🔴 Zayıf | 62 | -0.193 | 105 | 70.5 | 0.372 | 2.65 | — |
 | BOUNCE | ETF | 🟡 Dikkatli | 35 | 0.261 | 58 | 56.9 | -0.105 | 0.71 | — |
@@ -16,18 +16,18 @@
 | BOUNCE | crypto | 🔴 Zayıf | 35 | 0.007 | 92 | 55.4 | -0.125 | 0.63 | — |
 | BOUNCE | crypto | 🟡 Dikkatli | 7 | -0.039 | 16 | 68.8 | 0.106 | 1.68 | — |
 | BOUNCE | crypto | 🟢 Uygun | 2 | -0.203 | 8 | 87.5 | 0.393 | 41.83 | — |
-| BOUNCE | gold | Tüm havalar | 86 | -0.221 | 50 | 52.0 | -0.006 | 0.98 | — |
-| BOUNCE | gold | 🔴 Zayıf | 74 | -0.224 | 37 | 54.1 | -0.095 | 0.73 | — |
+| BOUNCE | gold | Tüm havalar | 86 | -0.223 | 50 | 52.0 | -0.006 | 0.98 | — |
+| BOUNCE | gold | 🔴 Zayıf | 74 | -0.226 | 37 | 54.1 | -0.095 | 0.73 | — |
 | BOUNCE | gold | 🟡 Dikkatli | 11 | -0.127 | 10 | 40.0 | 0.288 | 1.75 | — |
 | BOUNCE | gold | 🟢 Uygun | 1 | -1.047 | 3 | 66.7 | 0.114 | 1.33 | — |
-| BOUNCE | stock | Tüm havalar | 5102 | -0.015 | 7992 | 60.5 | 0.03 | 1.12 | — |
-| BOUNCE | stock | 🔴 Zayıf | 1460 | -0.069 | 2693 | 65.9 | 0.152 | 1.7 | — |
+| BOUNCE | stock | Tüm havalar | 5101 | -0.014 | 7992 | 60.5 | 0.03 | 1.12 | — |
+| BOUNCE | stock | 🔴 Zayıf | 1459 | -0.069 | 2693 | 65.9 | 0.152 | 1.7 | — |
 | BOUNCE | stock | 🟡 Dikkatli | 1708 | 0.083 | 2351 | 58.9 | -0.038 | 0.87 | — |
 | BOUNCE | stock | 🟢 Uygun | 1934 | -0.059 | 2948 | 57.0 | -0.028 | 0.89 | — |
-| BREAKOUT | BIST | Tüm havalar | 498 | 0.155 | 1177 | 55.6 | 0.557 | 2.26 | havuz ✅ |
-| BREAKOUT | BIST | 🔴 Zayıf | 40 | -0.201 | 35 | 51.4 | 0.421 | 1.94 | — |
-| BREAKOUT | BIST | 🟡 Dikkatli | 98 | 0.524 | 185 | 49.2 | 0.372 | 1.75 | ✅ |
-| BREAKOUT | BIST | 🟢 Uygun | 360 | 0.094 | 957 | 56.9 | 0.597 | 2.39 | ✅ |
+| BREAKOUT | BIST | Tüm havalar | 493 | 0.161 | 1164 | 55.7 | 0.559 | 2.27 | havuz ✅ |
+| BREAKOUT | BIST | 🔴 Zayıf | 40 | -0.208 | 33 | 54.5 | 0.508 | 2.24 | — |
+| BREAKOUT | BIST | 🟡 Dikkatli | 98 | 0.531 | 179 | 50.8 | 0.413 | 1.86 | 🧪 |
+| BREAKOUT | BIST | 🟢 Uygun | 355 | 0.101 | 952 | 56.6 | 0.588 | 2.36 | ✅ |
 | BREAKOUT | ETF | Tüm havalar | 147 | 0.088 | 112 | 45.5 | 0.064 | 1.12 | — |
 | BREAKOUT | ETF | 🔴 Zayıf | 2 | -0.679 | 1 | 100.0 | 2.914 | 99.0 | — |
 | BREAKOUT | ETF | 🟡 Dikkatli | 10 | -0.284 | 7 | 28.6 | -0.72 | 0.07 | — |
@@ -38,15 +38,15 @@
 | BREAKOUT | gold | Tüm havalar | 13 | 0.028 | 38 | 55.3 | 0.274 | 1.52 | — |
 | BREAKOUT | gold | 🟡 Dikkatli | 0 | - | 1 | 0.0 | -1.049 | 0.0 | — |
 | BREAKOUT | gold | 🟢 Uygun | 13 | 0.028 | 37 | 56.8 | 0.309 | 1.6 | — |
-| BREAKOUT | stock | Tüm havalar | 4071 | 0.044 | 3677 | 43.6 | 0.008 | 1.01 | — |
+| BREAKOUT | stock | Tüm havalar | 4072 | 0.044 | 3676 | 43.6 | 0.008 | 1.02 | — |
 | BREAKOUT | stock | 🔴 Zayıf | 68 | 0.148 | 133 | 45.1 | 0.037 | 1.07 | — |
 | BREAKOUT | stock | 🟡 Dikkatli | 562 | 0.114 | 544 | 41.4 | -0.109 | 0.81 | — |
-| BREAKOUT | stock | 🟢 Uygun | 3441 | 0.031 | 3000 | 43.9 | 0.028 | 1.05 | — |
-| DIP | BIST | Tüm havalar | 1899 | -0.054 | 4195 | 58.3 | -0.038 | 0.84 | — |
-| DIP | BIST | 🔴 Zayıf | 397 | -0.048 | 399 | 59.9 | -0.049 | 0.8 | — |
-| DIP | BIST | 🟡 Dikkatli | 574 | -0.075 | 1404 | 61.9 | 0.011 | 1.05 | — |
-| DIP | BIST | 🟢 Uygun | 928 | -0.044 | 2392 | 55.9 | -0.066 | 0.74 | — |
-| DIP | ETF | Tüm havalar | 782 | 0.02 | 762 | 64.2 | 0.043 | 1.21 | — |
+| BREAKOUT | stock | 🟢 Uygun | 3442 | 0.031 | 2999 | 43.9 | 0.028 | 1.05 | — |
+| DIP | BIST | Tüm havalar | 1897 | -0.054 | 4132 | 58.4 | -0.039 | 0.84 | — |
+| DIP | BIST | 🔴 Zayıf | 395 | -0.046 | 393 | 60.3 | -0.049 | 0.8 | — |
+| DIP | BIST | 🟡 Dikkatli | 574 | -0.073 | 1363 | 62.2 | 0.011 | 1.05 | — |
+| DIP | BIST | 🟢 Uygun | 928 | -0.046 | 2376 | 55.9 | -0.065 | 0.74 | — |
+| DIP | ETF | Tüm havalar | 782 | 0.021 | 762 | 64.2 | 0.043 | 1.21 | — |
 | DIP | ETF | 🔴 Zayıf | 30 | -0.326 | 39 | 64.1 | 0.096 | 1.54 | — |
 | DIP | ETF | 🟡 Dikkatli | 264 | 0.236 | 240 | 56.7 | -0.017 | 0.94 | — |
 | DIP | ETF | 🟢 Uygun | 488 | -0.075 | 483 | 67.9 | 0.069 | 1.4 | — |
@@ -58,17 +58,17 @@
 | DIP | gold | 🔴 Zayıf | 5 | -0.324 | 5 | 40.0 | 0.096 | 1.71 | — |
 | DIP | gold | 🟡 Dikkatli | 40 | -0.088 | 48 | 54.2 | -0.042 | 0.85 | — |
 | DIP | gold | 🟢 Uygun | 30 | -0.127 | 62 | 56.5 | -0.059 | 0.8 | — |
-| DIP | stock | Tüm havalar | 22516 | 0.001 | 23310 | 62.5 | 0.009 | 1.04 | — |
+| DIP | stock | Tüm havalar | 22516 | 0.001 | 23309 | 62.5 | 0.009 | 1.04 | — |
 | DIP | stock | 🔴 Zayıf | 1291 | -0.306 | 2196 | 64.7 | 0.049 | 1.21 | — |
 | DIP | stock | 🟡 Dikkatli | 6099 | 0.129 | 5930 | 61.6 | -0.018 | 0.92 | — |
-| DIP | stock | 🟢 Uygun | 15126 | -0.024 | 15184 | 62.5 | 0.014 | 1.07 | — |
-| PULLBACK | BIST | Tüm havalar | 789 | 0.001 | 1551 | 48.7 | 0.093 | 1.21 | — |
-| PULLBACK | BIST | 🔴 Zayıf | 169 | -0.13 | 144 | 43.1 | -0.071 | 0.85 | — |
-| PULLBACK | BIST | 🟡 Dikkatli | 213 | 0.003 | 523 | 46.5 | 0.02 | 1.04 | — |
-| PULLBACK | BIST | 🟢 Uygun | 407 | 0.054 | 884 | 51.0 | 0.163 | 1.37 | ✅ |
+| DIP | stock | 🟢 Uygun | 15126 | -0.024 | 15183 | 62.5 | 0.014 | 1.07 | — |
+| PULLBACK | BIST | Tüm havalar | 786 | 0.001 | 1537 | 48.8 | 0.094 | 1.21 | — |
+| PULLBACK | BIST | 🔴 Zayıf | 167 | -0.133 | 143 | 42.7 | -0.075 | 0.84 | — |
+| PULLBACK | BIST | 🟡 Dikkatli | 212 | 0.005 | 513 | 46.4 | 0.015 | 1.03 | — |
+| PULLBACK | BIST | 🟢 Uygun | 407 | 0.054 | 881 | 51.2 | 0.167 | 1.38 | ❌ Skeptic |
 | PULLBACK | ETF | Tüm havalar | 465 | 0.053 | 384 | 46.9 | 0.006 | 1.01 | — |
-| PULLBACK | ETF | 🔴 Zayıf | 16 | 0.063 | 20 | 50.0 | 0.11 | 1.29 | — |
-| PULLBACK | ETF | 🟡 Dikkatli | 165 | 0.211 | 91 | 60.4 | 0.294 | 1.84 | ✅ |
+| PULLBACK | ETF | 🔴 Zayıf | 16 | 0.064 | 20 | 50.0 | 0.11 | 1.29 | — |
+| PULLBACK | ETF | 🟡 Dikkatli | 165 | 0.211 | 91 | 60.4 | 0.294 | 1.84 | ❌ Skeptic |
 | PULLBACK | ETF | 🟢 Uygun | 284 | -0.039 | 273 | 42.1 | -0.097 | 0.83 | — |
 | PULLBACK | crypto | Tüm havalar | 17 | 0.496 | 79 | 39.2 | -0.045 | 0.9 | — |
 | PULLBACK | crypto | 🔴 Zayıf | 0 | - | 4 | 25.0 | -0.518 | 0.08 | — |
@@ -82,10 +82,10 @@
 | PULLBACK | stock | 🔴 Zayıf | 592 | 0.126 | 1074 | 46.7 | -0.065 | 0.87 | — |
 | PULLBACK | stock | 🟡 Dikkatli | 3342 | 0.233 | 2336 | 50.6 | 0.087 | 1.19 | — |
 | PULLBACK | stock | 🟢 Uygun | 6127 | 0.003 | 6531 | 45.9 | 0.001 | 1.0 | — |
-| S_BREAKDOWN | BIST | Tüm havalar | 127 | -0.296 | 127 | 40.9 | -0.154 | 0.72 | — |
-| S_BREAKDOWN | BIST | 🔴 Zayıf | 108 | -0.279 | 67 | 34.3 | -0.302 | 0.55 | — |
-| S_BREAKDOWN | BIST | 🟡 Dikkatli | 11 | -0.275 | 39 | 43.6 | -0.099 | 0.79 | — |
-| S_BREAKDOWN | BIST | 🟢 Uygun | 8 | -0.558 | 21 | 57.1 | 0.214 | 1.63 | — |
+| S_BREAKDOWN | BIST | Tüm havalar | 126 | -0.29 | 123 | 41.5 | -0.143 | 0.75 | — |
+| S_BREAKDOWN | BIST | 🔴 Zayıf | 107 | -0.272 | 66 | 34.8 | -0.287 | 0.57 | — |
+| S_BREAKDOWN | BIST | 🟡 Dikkatli | 11 | -0.275 | 37 | 43.2 | -0.087 | 0.82 | — |
+| S_BREAKDOWN | BIST | 🟢 Uygun | 8 | -0.558 | 20 | 60.0 | 0.227 | 1.64 | — |
 | S_BREAKDOWN | ETF | Tüm havalar | 27 | -0.365 | 37 | 35.1 | -0.224 | 0.65 | — |
 | S_BREAKDOWN | ETF | 🔴 Zayıf | 17 | -0.381 | 20 | 25.0 | -0.511 | 0.34 | — |
 | S_BREAKDOWN | ETF | 🟡 Dikkatli | 5 | -0.656 | 11 | 27.3 | -0.076 | 0.88 | — |
@@ -95,14 +95,14 @@
 | S_BREAKDOWN | gold | Tüm havalar | 23 | 0.463 | 13 | 23.1 | -0.567 | 0.25 | — |
 | S_BREAKDOWN | gold | 🔴 Zayıf | 22 | 0.385 | 13 | 23.1 | -0.567 | 0.25 | — |
 | S_BREAKDOWN | gold | 🟡 Dikkatli | 1 | 2.173 | 0 | - | - | - | — |
-| S_BREAKDOWN | stock | Tüm havalar | 1028 | -0.313 | 1676 | 32.4 | -0.278 | 0.57 | — |
-| S_BREAKDOWN | stock | 🔴 Zayıf | 386 | -0.337 | 709 | 30.0 | -0.336 | 0.47 | — |
-| S_BREAKDOWN | stock | 🟡 Dikkatli | 307 | -0.433 | 356 | 34.8 | -0.184 | 0.72 | — |
-| S_BREAKDOWN | stock | 🟢 Uygun | 335 | -0.174 | 611 | 33.7 | -0.265 | 0.59 | — |
-| S_POP | BIST | Tüm havalar | 1190 | -0.065 | 1951 | 58.8 | -0.076 | 0.74 | — |
-| S_POP | BIST | 🔴 Zayıf | 471 | -0.004 | 471 | 60.3 | -0.076 | 0.72 | — |
-| S_POP | BIST | 🟡 Dikkatli | 470 | -0.148 | 746 | 59.2 | -0.083 | 0.72 | — |
-| S_POP | BIST | 🟢 Uygun | 249 | -0.026 | 734 | 57.4 | -0.068 | 0.78 | — |
+| S_BREAKDOWN | stock | Tüm havalar | 1027 | -0.31 | 1675 | 32.4 | -0.278 | 0.57 | — |
+| S_BREAKDOWN | stock | 🔴 Zayıf | 386 | -0.336 | 709 | 30.0 | -0.336 | 0.47 | — |
+| S_BREAKDOWN | stock | 🟡 Dikkatli | 306 | -0.439 | 355 | 34.9 | -0.182 | 0.72 | — |
+| S_BREAKDOWN | stock | 🟢 Uygun | 335 | -0.164 | 611 | 33.7 | -0.265 | 0.59 | — |
+| S_POP | BIST | Tüm havalar | 1189 | -0.066 | 1919 | 58.7 | -0.077 | 0.74 | — |
+| S_POP | BIST | 🔴 Zayıf | 471 | -0.004 | 462 | 60.4 | -0.078 | 0.71 | — |
+| S_POP | BIST | 🟡 Dikkatli | 469 | -0.149 | 733 | 59.3 | -0.084 | 0.72 | — |
+| S_POP | BIST | 🟢 Uygun | 249 | -0.028 | 724 | 57.0 | -0.07 | 0.78 | — |
 | S_POP | ETF | Tüm havalar | 208 | -0.093 | 294 | 55.4 | -0.042 | 0.81 | — |
 | S_POP | ETF | 🔴 Zayıf | 58 | -0.161 | 101 | 57.4 | -0.026 | 0.86 | — |
 | S_POP | ETF | 🟡 Dikkatli | 79 | -0.048 | 120 | 56.7 | 0.01 | 1.05 | — |
@@ -115,13 +115,13 @@
 | S_POP | gold | 🔴 Zayıf | 59 | -0.134 | 27 | 59.3 | -0.113 | 0.57 | — |
 | S_POP | gold | 🟡 Dikkatli | 64 | -0.224 | 27 | 48.1 | -0.159 | 0.48 | — |
 | S_POP | gold | 🟢 Uygun | 7 | 0.026 | 15 | 40.0 | -0.345 | 0.26 | — |
-| S_POP | stock | Tüm havalar | 9626 | -0.085 | 14699 | 59.5 | -0.029 | 0.87 | — |
-| S_POP | stock | 🔴 Zayıf | 1417 | -0.166 | 3219 | 60.0 | 0.002 | 1.01 | — |
-| S_POP | stock | 🟡 Dikkatli | 2649 | -0.111 | 4575 | 60.9 | -0.007 | 0.97 | — |
-| S_POP | stock | 🟢 Uygun | 5560 | -0.052 | 6905 | 58.3 | -0.058 | 0.77 | — |
-| S_RALLY | BIST | Tüm havalar | 431 | -0.027 | 680 | 43.4 | -0.127 | 0.76 | — |
-| S_RALLY | BIST | 🔴 Zayıf | 191 | 0.058 | 193 | 40.9 | -0.18 | 0.68 | — |
-| S_RALLY | BIST | 🟡 Dikkatli | 148 | -0.117 | 215 | 41.9 | -0.182 | 0.66 | — |
+| S_POP | stock | Tüm havalar | 9627 | -0.085 | 14699 | 59.5 | -0.029 | 0.87 | — |
+| S_POP | stock | 🔴 Zayıf | 1417 | -0.166 | 3220 | 60.0 | 0.002 | 1.01 | — |
+| S_POP | stock | 🟡 Dikkatli | 2648 | -0.112 | 4574 | 60.9 | -0.007 | 0.97 | — |
+| S_POP | stock | 🟢 Uygun | 5562 | -0.052 | 6905 | 58.3 | -0.058 | 0.77 | — |
+| S_RALLY | BIST | Tüm havalar | 431 | -0.027 | 676 | 43.3 | -0.13 | 0.76 | — |
+| S_RALLY | BIST | 🔴 Zayıf | 191 | 0.058 | 192 | 41.1 | -0.176 | 0.68 | — |
+| S_RALLY | BIST | 🟡 Dikkatli | 148 | -0.117 | 212 | 41.5 | -0.196 | 0.64 | — |
 | S_RALLY | BIST | 🟢 Uygun | 92 | -0.058 | 272 | 46.3 | -0.046 | 0.91 | — |
 | S_RALLY | ETF | Tüm havalar | 77 | -0.427 | 117 | 28.2 | -0.392 | 0.43 | — |
 | S_RALLY | ETF | 🔴 Zayıf | 31 | -0.744 | 55 | 27.3 | -0.309 | 0.54 | — |

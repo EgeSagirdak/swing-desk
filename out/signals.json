@@ -1,7 +1,8 @@
 {
- "uretim_utc": "2026-12-27 12:01",
+ "uretim_utc": "2026-12-27 16:40",
  "sembol_sayisi": 664,
- "usdtry": 51.6098,
+ "usdtry": 51.6168,
+ "askida": {},
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
@@ -16,11 +17,10 @@
    "uygun_seviye": 13136.46,
    "acilan": {
     "1": [
-     "Zirve kırılımı (hisse, ort. +0.37R)"
+     "Zirve kırılımı (hisse, ort. +0.41R)"
     ],
     "2": [
-     "Zirve kırılımı (hisse, ort. +0.60R)",
-     "Trend içi geri çekilme (hisse, ort. +0.16R)"
+     "Zirve kırılımı (hisse, ort. +0.59R)"
     ]
    }
   },
@@ -35,11 +35,7 @@
    "dikkatli_icin": "kapanış > 732.85",
    "dikkatli_seviye": 732.85,
    "uygun_seviye": 736.45,
-   "acilan": {
-    "1": [
-     "Trend içi geri çekilme (ETF, ort. +0.29R)"
-    ]
-   }
+   "acilan": {}
   },
   "KRIPTO": {
    "sembol": "BTC-USD",
