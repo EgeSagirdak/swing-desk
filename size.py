@@ -10,6 +10,9 @@ CLU = {"QQQ": "tech", "SMH": "tech", "NVDA": "tech", "AMD": "tech", "AVGO": "tec
 def tr(x, d=2):
     s = f"{x:,.{d}f}"; return s.replace(",", "X").replace(".", ",").replace("X", ".")
 
+ABD_KOM = 1.5          # Ege: ABD'de işlem başı 1,5 $ (alış + satış = 3 $); BIST komisyonsuz
+MIN_NET_R = 0.10       # komisyon düşülünce beklenen kazanç en az bu kadar R olmalı
+
 def brake(dd):
     """Düşüş freni: zirveden kayıp büyüdükçe boyut küçülür."""
     return 1.0 if dd < 0.05 else 0.5 if dd < 0.10 else 0.25 if dd < 0.15 else 0.0
@@ -48,7 +51,7 @@ def main():
         px = snap[sym]["c"] if sym in snap else ent
         pv += q * px / fx; pp += q * (px - ent) / fx
     eq_usd = o.tl / o.usdtry + o.usd + pv; dd = drawdown(eq_usd, money(o.sonuc, o.usdtry), pp); br = brake(dd); slots = max(0, min(o.max, 3 - len(opened)))
-    used = {CLU.get(x, x) for x in opened}; per_m = {}; cards = []; left = {"TL": o.tl, "USD": o.usd}
+    used = {CLU.get(x, x) for x in opened}; per_m = {}; cards = []; pahali = []; left = {"TL": o.tl, "USD": o.usd}
     for s in S["sinyaller"]:
         if br == 0 or s["piyasa"] not in mk or s["sym"] in opened or len(cards) >= slots: continue
         k = CLU.get(s["sym"], s["sym"])
@@ -59,9 +62,11 @@ def main():
         notional = min(max(eq * s["risk_pct"] / 100 / per * s["giris"], 0.15 * eq), 0.40 * eq) * br
         qty = notional / s["giris"]; qty = math.floor(qty) if ccy == "TL" else round(qty, 3)
         if qty <= 0 or qty * per / eq * 100 > 4.0: continue          # Ege kuralı: stop kaybı en fazla %4
+        kom = 2 * ABD_KOM if s["piyasa"] in ("ABD", "ALTIN") else 0.0
+        if kom and s.get("score", 0) - kom / (qty * per) < MIN_NET_R: pahali.append(s["sym"]); continue
         cash = left[ccy]; cost = qty * s["giris"]; left[ccy] = max(0.0, cash - cost)
         s.update(adet=qty, tutar=round(cost, 2), risk=round(qty * per, 2), pos_pct=round(cost / eq * 100, 1),
-                 risk_pct_gercek=round(qty * per / eq * 100, 2), ccy=ccy, nakit_eksik=round(max(0, cost - cash), 2))
+                 risk_pct_gercek=round(qty * per / eq * 100, 2), ccy=ccy, komisyon=kom, nakit_eksik=round(max(0, cost - cash), 2))
         cards.append(s); used.add(k); per_m[s["piyasa"]] = per_m.get(s["piyasa"], 0) + 1
     u = lambda c: "TL" if c == "TL" else "$"
     L = [f"Sermaye ≈ {tr(eq_usd * o.usdtry, 0)} TL ({tr(eq_usd, 0)} $) · açık pozisyon: {', '.join(opened) or 'yok'} · boş slot: {slots}"]
@@ -75,6 +80,7 @@ def main():
         if "Zayıf" in v["hava"] and v.get("dikkatli_seviye"): return f" (Dikkatli için {sym} > {tr(v['dikkatli_seviye'])})"
         return f" (Uygun için {sym} > {tr(v['uygun_seviye'])})" if v.get("uygun_seviye") else ""
     L.append("Hava: " + " · ".join(f"{m} {v['hava']}{lvl(m, v)}" for m, v in hv.items() if m in mk))
+    if pahali: L.append(f"Komisyon yüzünden elenen: {', '.join(pahali)}")
     if not cards:
         L.append("\n**Bugün kural geçen işlem yok.**")
         nxt = []
@@ -97,6 +103,7 @@ def main():
             L.append(f"Çıkış: günlük kapanış 5 günlük ortalamanın (bugün {tr(c['sma5'])}) üstüne çıkınca ertesi açılışta sat · en geç {c['sure_gun']} işlem günü")
         q = tr(c["adet"], 0 if c["ccy"] == "TL" else 3)
         L.append(f"Miktar: {q} adet ≈ {tr(c['tutar'], 0)} {U} (portföyün %{tr(c['pos_pct'], 0)}'i) · stop olursa kayıp ≈ {tr(c['risk'], 0)} {U} (%{tr(c['risk_pct_gercek'], 1)})")
+        if c["komisyon"]: L.append(f"Komisyon: gidiş-dönüş {tr(c['komisyon'])} $ (riskin %{tr(c['komisyon'] / c['risk'] * 100, 0)}'i)")
         if c["nakit_eksik"] > 0:
             L.append(f"⚠️ {c['ccy']} nakit yetmiyor: {tr(c['nakit_eksik'], 0)} {U} eksik" + (f" (≈ {tr(c['nakit_eksik'] * o.usdtry, 0)} TL çevir)" if c["ccy"] == "USD" else ""))
         L.append(f"Geçmiş: {c['kanit']}")

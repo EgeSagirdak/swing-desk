@@ -55,4 +55,13 @@ class T(unittest.TestCase):
             c, t = run("--sonuc=-200USD"); self.assertEqual(c, []); self.assertIn("yeni işlem yok", t)
             e, _ = run("--poz", "NVDA:5:100"); self.assertEqual(e[0]["adet"], 187)               # açık pozisyon sermayeye dahil
 
+    def test_us_commission(self):
+        base = dict(sym="XLV", piyasa="ABD", setup="PULLBACK", ad="x", hava="🟡", emir_tipi="stop", giris=100.0, stop=96.0, t1=106.0, t2=112.0, sma5=99, sure_gun=15, kapanis=99, atr=2, tarih="2026-12-25", risk_pct=1.0, kanit="k")
+        with tempfile.TemporaryDirectory() as d:
+            p, j = os.path.join(d, "signals.json"), os.path.join(d, "k.json"); here = os.path.dirname(os.path.abspath(__file__))
+            for usd, score, n in ((1200, 0.30, 0), (20000, 0.30, 1), (1200, 0.60, 1)):
+                json.dump(dict(sinyaller=[dict(base, score=score)], hava={}, tetik_listesi=[], tepki_radari=[]), open(p, "w"))
+                r = subprocess.run([sys.executable, "-I", os.path.join(here, "size.py"), p, "--tl", "0", "--usd", str(usd), "--usdtry", "50", "--json", j], capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, r.stderr); self.assertEqual(len(json.load(open(j))), n, (usd, score))
+
 if __name__ == "__main__": unittest.main()
