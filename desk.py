@@ -134,7 +134,7 @@ def simulate(f, i, setup, cost=0.001):
         open_r = ((0.5 * (t1 - entry) if half else 0) + w * (last.close - entry)) / risk
         return dict(status="açık", entry=abs(entry), stop=abs(stop), R=round(open_r, 2), days=n - j, half=half)
     ae = abs(entry); R = (pnl - 2 * cost * ae) / risk
-    return dict(status="kapandı", why=why, entry=abs(entry), R=round(R, 3), ret=(pnl - 2 * cost * ae) / ae, days=k - j + 1,
+    return dict(status="kapandı", why=why, entry=abs(entry), R=round(R, 3), ret=(pnl - 2 * cost * ae) / ae, costR=2 * cost * ae / risk, days=k - j + 1,
                 exit_date=str(f.index[k].date()))
 
 def stats(rs):

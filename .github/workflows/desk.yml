@@ -26,6 +26,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - run: python -m unittest -v test_desk
       - name: Backtest (haftalık)
         if: github.event.schedule == '15 4 * * 6' || github.event.inputs.backtest == 'true'
         run: python run.py fetch --period 15y --dir data_bt && python run.py backtest

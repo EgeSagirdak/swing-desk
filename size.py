@@ -1,6 +1,6 @@
 """Claude tarafı: out/signals.json + Ege'nin nakdi -> Türkçe trade kartları.
 python3 -I size.py out/signals.json --tl 44363 --usd 307 --usdtry 50.8 --piyasa ABD,KRIPTO,ALTIN [--open NVDA,THYAO.IS] [--max 3] [--json kartlar.json]"""
-import sys, json, math, argparse
+import sys, os, json, math, argparse
 
 CLU = {"QQQ": "tech", "SMH": "tech", "NVDA": "tech", "AMD": "tech", "AVGO": "tech", "MU": "tech", "TSM": "tech", "SPY": "idx", "IWM": "idx", "DIA": "idx",
        "GLD": "gold", "GC=F": "gold", "SLV": "gold", "SI=F": "gold", "GDX": "gold", "BTC-USD": "crypto", "ETH-USD": "crypto", "SOL-USD": "crypto",
@@ -10,23 +10,53 @@ CLU = {"QQQ": "tech", "SMH": "tech", "NVDA": "tech", "AMD": "tech", "AVGO": "tec
 def tr(x, d=2):
     s = f"{x:,.{d}f}"; return s.replace(",", "X").replace(".", ",").replace("X", ".")
 
+def brake(dd):
+    """Düşüş freni: zirveden kayıp büyüdükçe boyut küçülür."""
+    return 1.0 if dd < 0.05 else 0.5 if dd < 0.10 else 0.25 if dd < 0.15 else 0.0
+
+def money(txt, usdtry):
+    """'-18.08USD,1200TL' -> USD listesi. Nokta ondalıktır."""
+    out = []
+    for x in (y.strip().upper() for y in txt.split(",") if y.strip()):
+        if x.endswith("USD"): out.append(float(x[:-3]))
+        elif x.endswith("TL"): out.append(float(x[:-2]) / usdtry)
+        else: raise SystemExit(f"--sonuc birimi yok: {x} (USD ya da TL yaz)")
+    return out
+
+def drawdown(eq_now, closed, open_pnl):
+    """Sistem işlemlerinin sonuçlarından zirveye göre kayıp; para yatırma/çekme ve kur bunu bozmaz."""
+    e = eq_now - open_pnl - sum(closed); peak = e
+    for x in closed: e += x; peak = max(peak, e)
+    return max(0.0, 1 - (e + open_pnl) / peak) if peak > 0 else 1.0
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("signals"); a.add_argument("--tl", type=float, required=True); a.add_argument("--usd", type=float, required=True)
     a.add_argument("--usdtry", type=float, required=True); a.add_argument("--piyasa", default="BIST,ABD,KRIPTO,ALTIN")
     a.add_argument("--open", default=""); a.add_argument("--max", type=int, default=3); a.add_argument("--json", default="")
+    a.add_argument("--poz", default="", help="açık pozisyonlar SEMBOL:adet:giriş, virgülle; ondalık nokta")
+    a.add_argument("--sonuc", default="", help="kapanan SİSTEM işlemlerinin net sonucu, eskiden yeniye. Eşittir ile yaz: --sonuc=-18.08USD,1200TL")
     o = a.parse_args(); S = json.load(open(o.signals))
     opened = [x for x in o.open.split(",") if x]; mk = o.piyasa.split(",")
-    eq_usd = o.tl / o.usdtry + o.usd; slots = max(0, min(o.max, 3 - len(opened)))
+    snap = {}
+    if o.poz: snap = json.load(open(os.path.join(os.path.dirname(os.path.abspath(o.signals)), "snapshot.json")))["semboller"]
+    pv = pp = 0.0; nodata = []
+    for x in (y.strip() for y in o.poz.split(",") if y.strip()):
+        sym, q, ent = x.rsplit(":", 2); q, ent = float(q), float(ent); fx = o.usdtry if sym.endswith(".IS") else 1.0
+        if sym not in opened: opened.append(sym)
+        if sym not in snap: nodata.append(sym)
+        px = snap[sym]["c"] if sym in snap else ent
+        pv += q * px / fx; pp += q * (px - ent) / fx
+    eq_usd = o.tl / o.usdtry + o.usd + pv; dd = drawdown(eq_usd, money(o.sonuc, o.usdtry), pp); br = brake(dd); slots = max(0, min(o.max, 3 - len(opened)))
     used = {CLU.get(x, x) for x in opened}; per_m = {}; cards = []; left = {"TL": o.tl, "USD": o.usd}
     for s in S["sinyaller"]:
-        if s["piyasa"] not in mk or s["sym"] in opened or len(cards) >= slots: continue
+        if br == 0 or s["piyasa"] not in mk or s["sym"] in opened or len(cards) >= slots: continue
         k = CLU.get(s["sym"], s["sym"])
         if k in used or per_m.get(s["piyasa"], 0) >= 2: continue
         ccy = "TL" if s["piyasa"] == "BIST" else "USD"; eq = eq_usd * (o.usdtry if ccy == "TL" else 1)
         per = s["giris"] - s["stop"]
         if per <= 0: continue
-        notional = min(max(eq * s["risk_pct"] / 100 / per * s["giris"], 0.15 * eq), 0.40 * eq)
+        notional = min(max(eq * s["risk_pct"] / 100 / per * s["giris"], 0.15 * eq), 0.40 * eq) * br
         qty = notional / s["giris"]; qty = math.floor(qty) if ccy == "TL" else round(qty, 3)
         if qty <= 0 or qty * per / eq * 100 > 4.0: continue          # Ege kuralı: stop kaybı en fazla %4
         cash = left[ccy]; cost = qty * s["giris"]; left[ccy] = max(0.0, cash - cost)
@@ -35,6 +65,9 @@ def main():
         cards.append(s); used.add(k); per_m[s["piyasa"]] = per_m.get(s["piyasa"], 0) + 1
     u = lambda c: "TL" if c == "TL" else "$"
     L = [f"Sermaye ≈ {tr(eq_usd * o.usdtry, 0)} TL ({tr(eq_usd, 0)} $) · açık pozisyon: {', '.join(opened) or 'yok'} · boş slot: {slots}"]
+    if br < 1: L[0] += f" · 🧯 fren: sistem zirveden %{tr(dd * 100, 1)} aşağıda, " + ("yeni işlem yok, önce gözden geçir" if br == 0 else f"boyut x{tr(br)}")
+    if nodata: L[0] += f" · fiyat verisi yok, giriş fiyatı kullanıldı: {', '.join(nodata)}"
+    if S.get("askida"): L[0] += " · ⏸ askıda: " + "; ".join(f"{k.replace('|', ' ')} ({v})" for k, v in S["askida"].items())
     hv = S.get("hava", {})
     def lvl(m, v):
         if "Uygun" in v["hava"]: return ""

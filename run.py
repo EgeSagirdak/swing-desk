@@ -3,6 +3,7 @@ Outputs: out/signals.json (latest), out/history/<date>.json, out/scoreboard.{jso
 import sys, os, glob, json, datetime as dt
 import numpy as np, pandas as pd
 import desk as D
+import skeptic as K
 
 ROOT = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(ROOT, "out")
 CLOSE_UTC = {"BIST": (15, 15), "ABD": (21, 10)}          # daily bar complete after this UTC time
@@ -76,6 +77,8 @@ def scan():
             if g in MG.get(m, set()): ac.setdefault(rg, []).append(f"{D.SETUP_TXT[st]} ({'ETF' if g == 'ETF' else 'hisse' if g in ('stock', 'BIST') else g}, ort. {rule['avgR']:+.2f}R)")
         v["acilan"] = ac
     sigs, watch, radar = [], [], []
+    sp = os.path.join(OUT, "scoreboard.json"); aski = K.drift(json.load(open(sp)) if os.path.exists(sp) else [], R["allow"])
+    R["allow"] = {k: v for k, v in R["allow"].items() if k.rsplit("|", 1)[0] not in aski}
     ut = float(fx["USDTRY=X"].close.iloc[-1]) if "USDTRY=X" in fx else None
     for s, f in fx.items():
         if s in D.NOT_TRADABLE: continue
@@ -110,7 +113,7 @@ def scan():
                     son4=[round(x, 4) for x in f.close.iloc[-4:].tolist()]) for s, f in fx.items()}
     os.makedirs(OUT, exist_ok=True)
     json.dump(dict(uretim_utc=now.strftime("%Y-%m-%d %H:%M"), semboller=snap), open(os.path.join(OUT, "snapshot.json"), "w"), ensure_ascii=False, default=float)
-    out = dict(uretim_utc=now.strftime("%Y-%m-%d %H:%M"), sembol_sayisi=len(fx), usdtry=usdtry, hava=flips, sinyaller=sigs,
+    out = dict(uretim_utc=now.strftime("%Y-%m-%d %H:%M"), sembol_sayisi=len(fx), usdtry=usdtry, askida=aski, hava=flips, sinyaller=sigs,
                tetik_listesi=watch[:12], tepki_radari=radar[:8])
     os.makedirs(os.path.join(OUT, "history"), exist_ok=True)
     json.dump(out, open(os.path.join(OUT, "signals.json"), "w"), ensure_ascii=False, indent=1, default=float)
@@ -156,7 +159,7 @@ def scoreboard(fx):
 def backtest():
     """Evidence matrix: setup x group x regime. Allowed only if positive in-sample AND out-of-sample (2020+)."""
     fx = load_all("data_bt"); regs = {b: D.regime(fx[b]) for b in ("XU100.IS", "SPY", "BTC-USD", "GC=F") if b in fx}
-    rows = []
+    rows = []; drop = {}
     for s, f in fx.items():
         if s in D.NOT_TRADABLE or D.bench(s) not in regs: continue
         g = D.group(s); reg = regs[D.bench(s)].reindex(f.index).ffill().values
@@ -172,13 +175,18 @@ def backtest():
                 if not sv[i] or not liq[i] or reg[i] != reg[i]: i += 1; continue
                 r = D.simulate(ff, i, st)
                 if r["status"] == "kapandı":
-                    rows.append(dict(sym=s, g=g, setup=st, reg=int(reg[i]), date=f.index[i], R=r["R"], ret=r["ret"], days=r["days"]))
+                    bad = K.bad_trade(f, i, r["exit_date"], g)
+                    if bad: drop.setdefault((st, g), []).append((bad, r["R"]))
+                    else: rows.append(dict(costR=r["costR"], sym=s, g=g, setup=st, reg=int(reg[i]), date=f.index[i], R=r["R"], ret=r["ret"], days=r["days"]))
                     i = f.index.searchsorted(pd.Timestamp(r["exit_date"])) + 1
                 else: i += 1
     T = pd.DataFrame(rows); T["oos"] = T.date >= "2020-01-01"
     def ok(a, b, n):
         return a.get("n", 0) >= n and b.get("n", 0) >= n and a["avgR"] > 0.03 and b["avgR"] > 0.05 and b["pf"] > 1.2
     def rk(x): return 3.0 if x >= 0.3 else 2.0 if x >= 0.1 else 1.5
+    leak, checked = K.lookahead(fx); os.makedirs(OUT, exist_ok=True)
+    trials = K.count_trials(os.path.join(OUT, "trials.csv"), int(T.groupby(["setup", "g", "reg"]).ngroups), str(dt.date.today()))
+    red, sk = {}, []
     allow, md = {}, ["# Backtest kanıt matrisi", "", f"{dt.datetime.utcnow():%Y-%m-%d}. {T.sym.nunique()} sembol, {len(T)} işlem. Komisyon+kayma %0,1/yön. "
                      "IS = 2020 öncesi, OOS = 2020-bugün (kuralların görmediği dönem). Bir hücre ancak iki dönemde de pozitifse izinli. "
                      "Hücre örneklemi küçükse, setup tüm havalarda birlikte iki dönemde de pozitif ve o havada negatif değilse düşük riskle izinli (✅*). "
@@ -196,11 +204,27 @@ def backtest():
                 src = d[d.oos] if b.get("n", 0) >= 25 else dg[dg.oos]; sb = b if b.get("n", 0) >= 25 else pb
                 ret = src.ret.mean() * 100; days = src.days.mean()
                 scope = f"{D.REG_TXT[int(rg)].split()[1]} havada" if b.get("n", 0) >= 25 else "tüm havalarda"
-                allow[f"{st}|{g}|{int(rg)}"] = dict(risk=rk(sb["avgR"]) if strict else min(2.0, rk(pb["avgR"])), avgR=sb["avgR"],
-                    txt=f"2020-26 {scope} {sb['n']} işlem: %{sb['win']:.0f} kazanç, ort. {sb['avgR']:+.2f}R ({ret:+.1f}%), ~{days:.0f} gün")
+                key = f"{st}|{g}|{int(rg)}"; v = K.judge(src, trials, leak); sk.append((key, v))
+                risk = rk(sb["avgR"]) if strict else min(2.0, rk(pb["avgR"]))
+                if v["tier"] == "RED": red[key] = v["neden"]; mark = "❌ Skeptic"
+                else:
+                    if v["tier"] == "DENEME": risk = min(risk, K.TRIAL_RISK); mark = "🧪"
+                    allow[key] = dict(risk=risk, avgR=sb["avgR"], kademe=v["tier"], t=v["t"],
+                        txt=f"{v['tier']} (t={v['t']}) · 2020-26 {scope} {sb['n']} işlem: %{sb['win']:.0f} kazanç, ort. {sb['avgR']:+.2f}R ({ret:+.1f}%), ~{days:.0f} gün")
             md.append(f"| {st} | {g} | {D.REG_TXT[int(rg)]} | {a.get('n', 0)} | {a.get('avgR', '-')} | {b.get('n', 0)} | {b.get('win', '-')} | {b.get('avgR', '-')} | {b.get('pf', '-')} | {mark} |")
-    json.dump(dict(uretim=str(dt.date.today()), allow=allow), open(os.path.join(ROOT, "rules.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump(dict(uretim=str(dt.date.today()), allow=allow, red=red), open(os.path.join(ROOT, "rules.json"), "w"), ensure_ascii=False, indent=1)
     os.makedirs(OUT, exist_ok=True); open(os.path.join(OUT, "backtest.md"), "w").write("\n".join(md) + "\n")
+    s2 = ["# Skeptic raporu", "", f"{dt.date.today()}. Şimdiye dek {trials} deneme sayıldı; şans eşiği {K.luck_bar(trials):.2f}, uygulanan eşik {max(K.T_PROVEN, K.luck_bar(trials)):.2f}. "
+          f"Geleceği görme testi: {checked} kontrolde {leak} sapma.", "",
+          "KANITLI = tam risk · DENEME = risk en fazla %1 · RED = kart verilmez. t, aynı ayda açılan işlemler tek küme sayılarak hesaplanır.", "",
+          "| Hücre | Karar | n | ortR | t | 3x maliyet ortR | En iyi hisse ve en iyi %1 hariç | Ay | Kârlı yıl % | Neden |", "|---|---|---|---|---|---|---|---|---|---|"]
+    s2 += [f"| {k.replace('|', ' / ')} | {v['tier']} | {v['n']} | {v['avgR']} | {v['t']} | {v['stres']} | {v['saglam']} | {v['ay']} | {v['iyi_yil']} | {v['neden']} |" for k, v in sk]
+    s2 += ["", "## Elenen BIST işlemleri", "", "Tavan = gün boyu tavanda kilitli, alış dolmazdı. Veri = günlük limitin üstünde sıçrama (düzeltilmemiş bölünme/bedelsiz).", "",
+           "| Setup | Tavan n | ortR | Veri n | ortR |", "|---|---|---|---|---|"]
+    for (st, g), xs in sorted(drop.items()):
+        a, b = [x[1] for x in xs if x[0] == "tavan"], [x[1] for x in xs if x[0] == "veri"]
+        s2.append(f"| {st} | {len(a)} | {np.mean(a) if a else 0:.2f} | {len(b)} | {np.mean(b) if b else 0:.2f} |")
+    open(os.path.join(OUT, "skeptic.md"), "w").write("\n".join(s2) + "\n")
     print(f"backtest: {len(T)} işlem, {len(allow)} izinli hücre")
 
 if __name__ == "__main__":
