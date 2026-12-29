@@ -1,7 +1,7 @@
 {
- "uretim_utc": "2026-12-29 13:54",
+ "uretim_utc": "2026-12-29 21:56",
  "sembol_sayisi": 664,
- "usdtry": 51.648,
+ "usdtry": 51.6701,
  "askida": {},
  "hava": {
   "BIST": {
@@ -27,14 +27,14 @@
   "ABD": {
    "sembol": "SPY",
    "hava": "🟢 Uygun",
-   "tarih": "2026-12-28",
-   "kapanis": 738.58,
-   "sma50": 735.83,
-   "sma200": 733.25,
-   "uygun_icin": "kapanış > 735.83",
-   "dikkatli_icin": "kapanış > 733.25",
-   "dikkatli_seviye": 733.25,
-   "uygun_seviye": 735.83,
+   "tarih": "2026-12-29",
+   "kapanis": 736.27,
+   "sma50": 735.34,
+   "sma200": 733.66,
+   "uygun_icin": "kapanış > 735.34",
+   "dikkatli_icin": "kapanış > 733.66",
+   "dikkatli_seviye": 733.66,
+   "uygun_seviye": 735.34,
    "acilan": {}
   },
   "KRIPTO": {
