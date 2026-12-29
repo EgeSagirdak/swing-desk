@@ -1,7 +1,7 @@
 {
- "uretim_utc": "2026-12-28 14:46",
+ "uretim_utc": "2026-12-29 00:18",
  "sembol_sayisi": 664,
- "usdtry": 51.6168,
+ "usdtry": 51.648,
  "askida": {},
  "hava": {
   "BIST": {
@@ -27,14 +27,14 @@
   "ABD": {
    "sembol": "SPY",
    "hava": "🟢 Uygun",
-   "tarih": "2026-12-24",
-   "kapanis": 740.23,
-   "sma50": 736.45,
-   "sma200": 732.85,
-   "uygun_icin": "kapanış > 736.45",
-   "dikkatli_icin": "kapanış > 732.85",
-   "dikkatli_seviye": 732.85,
-   "uygun_seviye": 736.45,
+   "tarih": "2026-12-28",
+   "kapanis": 738.58,
+   "sma50": 735.83,
+   "sma200": 733.25,
+   "uygun_icin": "kapanış > 735.83",
+   "dikkatli_icin": "kapanış > 733.25",
+   "dikkatli_seviye": 733.25,
+   "uygun_seviye": 735.83,
    "acilan": {}
   },
   "KRIPTO": {
@@ -53,14 +53,14 @@
   "ALTIN": {
    "sembol": "GC=F",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-24",
-   "kapanis": 3646.7,
-   "sma50": 3849.84,
-   "sma200": 4280.67,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3849.84 → 4280.67) ve kapanış > 4280.67",
-   "dikkatli_icin": "kapanış > 3849.84",
-   "dikkatli_seviye": 3849.84,
-   "uygun_seviye": 4280.67,
+   "tarih": "2026-12-28",
+   "kapanis": 3618.5,
+   "sma50": 3838.81,
+   "sma200": 4273.13,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3838.81 → 4273.13) ve kapanış > 4273.13",
+   "dikkatli_icin": "kapanış > 3838.81",
+   "dikkatli_seviye": 3838.81,
+   "uygun_seviye": 4273.13,
    "acilan": {}
   }
  },
