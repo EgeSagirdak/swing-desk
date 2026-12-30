@@ -1,1 +1,46 @@
-[]
+[
+ {
+  "sym": "BRSAN.IS",
+  "piyasa": "BIST",
+  "grp": "BIST",
+  "setup": "BREAKOUT",
+  "yon": "LONG",
+  "ad": "Zirve kırılımı",
+  "emir_tipi": "stop",
+  "giris": 722.2836,
+  "stop": 676.6116,
+  "t1": 813.6276,
+  "t2": 904.9717,
+  "sma5": 684.5,
+  "sure_gun": 20,
+  "kapanis": 716.5,
+  "atr": 22.836,
+  "tarih": "2026-12-29",
+  "hava": "🟡 Dikkatli",
+  "risk_pct": 1.0,
+  "kanit": "DENEME (t=2.61) · 2020-26 Dikkatli havada 179 işlem: %51 kazanç, ort. +0.41R (+2.9%), ~13 gün",
+  "score": 0.413
+ },
+ {
+  "sym": "ENERY.IS",
+  "piyasa": "BIST",
+  "grp": "BIST",
+  "setup": "BREAKOUT",
+  "yon": "LONG",
+  "ad": "Zirve kırılımı",
+  "emir_tipi": "stop",
+  "giris": 17.4141,
+  "stop": 16.5322,
+  "t1": 19.1778,
+  "t2": 20.9416,
+  "sma5": 16.92,
+  "sure_gun": 20,
+  "kapanis": 17.32,
+  "atr": 0.4409,
+  "tarih": "2026-12-29",
+  "hava": "🟡 Dikkatli",
+  "risk_pct": 1.0,
+  "kanit": "DENEME (t=2.61) · 2020-26 Dikkatli havada 179 işlem: %51 kazanç, ort. +0.41R (+2.9%), ~13 gün",
+  "score": 0.413
+ }
+]
