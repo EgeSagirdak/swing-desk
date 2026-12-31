@@ -1,20 +1,20 @@
 {
- "uretim_utc": "2026-12-30 21:40",
+ "uretim_utc": "2026-12-31 02:58",
  "sembol_sayisi": 664,
- "usdtry": 51.6975,
+ "usdtry": 51.6931,
  "askida": {},
  "hava": {
   "BIST": {
    "sembol": "XU100.IS",
    "hava": "🟡 Dikkatli",
-   "tarih": "2026-12-29",
-   "kapanis": 11475.9,
-   "sma50": 11154.39,
-   "sma200": 13117.18,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11154.39 → 13117.18) ve kapanış > 13117.18",
-   "dikkatli_icin": "kapanış > 11154.39",
-   "dikkatli_seviye": 11154.39,
-   "uygun_seviye": 13117.18,
+   "tarih": "2026-12-30",
+   "kapanis": 11516.9,
+   "sma50": 11148.78,
+   "sma200": 13108.33,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (11148.78 → 13108.33) ve kapanış > 13108.33",
+   "dikkatli_icin": "kapanış > 11148.78",
+   "dikkatli_seviye": 11148.78,
+   "uygun_seviye": 13108.33,
    "acilan": {
     "1": [
      "Zirve kırılımı (hisse, ort. +0.41R)"
@@ -53,14 +53,14 @@
   "ALTIN": {
    "sembol": "GC=F",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-29",
-   "kapanis": 3564.2,
-   "sma50": 3826.16,
-   "sma200": 4265.56,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3826.16 → 4265.56) ve kapanış > 4265.56",
-   "dikkatli_icin": "kapanış > 3826.16",
-   "dikkatli_seviye": 3826.16,
-   "uygun_seviye": 4265.56,
+   "tarih": "2026-12-30",
+   "kapanis": 3541.7,
+   "sma50": 3813.79,
+   "sma200": 4258.26,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (3813.79 → 4258.26) ve kapanış > 4258.26",
+   "dikkatli_icin": "kapanış > 3813.79",
+   "dikkatli_seviye": 3813.79,
+   "uygun_seviye": 4258.26,
    "acilan": {}
   }
  },
