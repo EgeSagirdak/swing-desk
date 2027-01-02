@@ -1,0 +1,24 @@
+[
+ {
+  "sym": "ENERY.IS",
+  "piyasa": "BIST",
+  "grp": "BIST",
+  "setup": "BREAKOUT",
+  "yon": "LONG",
+  "ad": "Zirve kırılımı",
+  "emir_tipi": "stop",
+  "giris": 17.6815,
+  "stop": 16.8512,
+  "t1": 19.3421,
+  "t2": 21.0027,
+  "sma5": 17.292,
+  "sure_gun": 20,
+  "kapanis": 17.59,
+  "atr": 0.4151,
+  "tarih": "2026-12-31",
+  "hava": "🟡 Dikkatli",
+  "risk_pct": 1.0,
+  "kanit": "DENEME (t=2.61) · 2020-26 Dikkatli havada 179 işlem: %51 kazanç, ort. +0.41R (+2.9%), ~13 gün",
+  "score": 0.413
+ }
+]
