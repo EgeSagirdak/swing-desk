@@ -1,5 +1,5 @@
 {
- "uretim_utc": "2027-01-02 02:52",
+ "uretim_utc": "2027-01-02 11:37",
  "sembol_sayisi": 664,
  "usdtry": 51.7888,
  "askida": {},
@@ -40,14 +40,14 @@
   "KRIPTO": {
    "sembol": "BTC-USD",
    "hava": "🔴 Zayıf",
-   "tarih": "2026-12-31",
-   "kapanis": 49323.19,
-   "sma50": 53520.77,
-   "sma200": 68017.74,
-   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (53520.77 → 68017.74) ve kapanış > 68017.74",
-   "dikkatli_icin": "kapanış > 53520.77",
-   "dikkatli_seviye": 53520.77,
-   "uygun_seviye": 68017.74,
+   "tarih": "2027-01-01",
+   "kapanis": 47345.85,
+   "sma50": 53040.82,
+   "sma200": 67923.02,
+   "uygun_icin": "50g ort. 200g ort.u yukarı kesmeli (53040.82 → 67923.02) ve kapanış > 67923.02",
+   "dikkatli_icin": "kapanış > 53040.82",
+   "dikkatli_seviye": 53040.82,
+   "uygun_seviye": 67923.02,
    "acilan": {}
   },
   "ALTIN": {
@@ -84,8 +84,8 @@
    "tarih": "2026-12-31",
    "hava": "🟡 Dikkatli",
    "risk_pct": 1.0,
-   "kanit": "DENEME (t=2.61) · 2020-26 Dikkatli havada 179 işlem: %51 kazanç, ort. +0.41R (+2.9%), ~13 gün",
-   "score": 0.413
+   "kanit": "DENEME (t=2.57) · 2020-26 Dikkatli havada 180 işlem: %51 kazanç, ort. +0.41R (+2.8%), ~13 gün",
+   "score": 0.405
   }
  ],
  "tetik_listesi": [

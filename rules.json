@@ -1,19 +1,19 @@
 {
- "uretim": "2026-12-27",
+ "uretim": "2027-01-02",
  "allow": {
   "BREAKOUT|BIST|1": {
    "risk": 1.0,
-   "avgR": 0.413,
+   "avgR": 0.405,
    "kademe": "DENEME",
-   "t": 2.61,
-   "txt": "DENEME (t=2.61) · 2020-26 Dikkatli havada 179 işlem: %51 kazanç, ort. +0.41R (+2.9%), ~13 gün"
+   "t": 2.57,
+   "txt": "DENEME (t=2.57) · 2020-26 Dikkatli havada 180 işlem: %51 kazanç, ort. +0.41R (+2.8%), ~13 gün"
   },
   "BREAKOUT|BIST|2": {
    "risk": 3.0,
-   "avgR": 0.588,
+   "avgR": 0.589,
    "kademe": "KANITLI",
-   "t": 4.73,
-   "txt": "KANITLI (t=4.73) · 2020-26 Uygun havada 952 işlem: %57 kazanç, ort. +0.59R (+4.7%), ~12 gün"
+   "t": 4.75,
+   "txt": "KANITLI (t=4.75) · 2020-26 Uygun havada 952 işlem: %57 kazanç, ort. +0.59R (+4.7%), ~12 gün"
   }
  },
  "red": {
